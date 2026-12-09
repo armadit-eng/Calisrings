@@ -1,0 +1,8 @@
+{
+  "name": "KABUR.GYM — Gymnastic Rings Program",
+  "description": "Panduan latihan gymnastic rings bertahap dari Beginner hingga Pro dengan teknik biomekanik yang benar, progresi skill, dan pelacak sesi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
