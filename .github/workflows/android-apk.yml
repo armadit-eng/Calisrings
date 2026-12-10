@@ -75,18 +75,27 @@ jobs:
           mkdir -p release-apk
           cp android/app/build/outputs/apk/debug/app-debug.apk release-apk/CALIS-RINGS-android7.apk
 
-      - name: Upload APK artifact
+      - name: Package Cloudflare Pages web bundle (dist/)
+        run: |
+          mkdir -p release-web
+          python3 -c "import shutil; shutil.make_archive('release-web/CALIS-RINGS-cloudflare-dist', 'zip', 'dist')"
+
+      - name: Upload APK & Web Dist artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: CALIS-RINGS-android7-apk
-          path: release-apk/CALIS-RINGS-android7.apk
+          name: CALIS-RINGS-builds
+          path: |
+            release-apk/CALIS-RINGS-android7.apk
+            release-web/CALIS-RINGS-cloudflare-dist.zip
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('android-v1.0.{0}', github.run_number) }}
-          name: CALIS RINGS Android Build #${{ github.run_number }}
+          name: CALIS RINGS Build #${{ github.run_number }}
           body: |
-            Build APK **CALIS RINGS** untuk Android 7.0 Nougat (API 24) ke atas.
-            Unduh file `CALIS-RINGS-android7.apk` di bawah lalu instal di HP Android Anda.
-          files: release-apk/CALIS-RINGS-android7.apk
+            - **Android 7+ APK**: Unduh `CALIS-RINGS-android7.apk` untuk instalasi langsung di HP Android (API 24+).
+            - **Cloudflare Pages Web**: Unduh `CALIS-RINGS-cloudflare-dist.zip` lalu unggah langsung ke Cloudflare Pages (Direct Upload) jika tidak menghubungkan Git.
+          files: |
+            release-apk/CALIS-RINGS-android7.apk
+            release-web/CALIS-RINGS-cloudflare-dist.zip
