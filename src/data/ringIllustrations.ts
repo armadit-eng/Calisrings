@@ -17,8 +17,8 @@ export const RING_ILLUSTRATIONS: Record<
     alt: 'Ilustrasi anatomi posisi bawah Ring Dip dengan siku rapat dan bahu sejajar ring',
   },
   'ring-row': {
-    src: '/src/assets/images/rings_row_1796858020497.jpg',
-    alt: 'Ilustrasi anatomi Ring Row dengan garis tubuh lurus dari tumit hingga bahu',
+    src: '/src/assets/images/rings_row_supine_1796865165011.jpg',
+    alt: 'Ilustrasi anatomi Ring Row supine menghadap ke atas dengan garis tubuh lurus',
   },
   'muscle-up': {
     src: '/src/assets/images/rings_muscle_up_1796858021181.jpg',

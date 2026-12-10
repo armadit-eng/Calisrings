@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Printer, RotateCcw } from 'lucide-react';
+import { Printer, RotateCcw, Check } from 'lucide-react';
 import {
   CORE_PRINCIPLES,
   COOLDOWN_PROTOCOL,
@@ -13,6 +13,7 @@ import { PhaseCurriculum } from './components/PhaseCurriculum';
 import { TechniqueInspector } from './components/TechniqueInspector';
 import { ProgressionAndFaq } from './components/ProgressionAndFaq';
 import { PWAInstallButton, OfflineIndicator } from './components/PWAInstallButton';
+import { exportCalisRingsPdf } from './utils/exportPdf';
 
 const STORAGE_PHASE_KEY = 'calis_rings_phase_v1';
 const STORAGE_EXERCISES_KEY = 'calis_rings_exercises_v1';
@@ -64,6 +65,7 @@ export default function App() {
   const [protocolTab, setProtocolTab] = useState<'warmup' | 'strap' | 'cooldown'>(
     'warmup'
   );
+  const [pdfStatus, setPdfStatus] = useState<'idle' | 'generating' | 'done'>('idle');
 
   useEffect(() => {
     try {
@@ -115,6 +117,19 @@ export default function App() {
   const handleResetProgress = () => {
     setCompletedExercises({});
     setCompletedGoals({});
+  };
+
+  const handleDownloadPdf = async () => {
+    if (pdfStatus === 'generating') return;
+    setPdfStatus('generating');
+    try {
+      await exportCalisRingsPdf();
+      setPdfStatus('done');
+      window.setTimeout(() => setPdfStatus('idle'), 3500);
+    } catch {
+      setPdfStatus('idle');
+      window.print();
+    }
   };
 
   const totalExercisesDone = Object.values(completedExercises).filter(Boolean).length;
@@ -215,11 +230,23 @@ export default function App() {
                 <PWAInstallButton />
                 <button
                   type="button"
-                  onClick={() => window.print()}
-                  className="px-5 py-3 bg-white border border-[#E2E2DC] hover:border-[#141413] text-[#141413] text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer no-print"
+                  onClick={handleDownloadPdf}
+                  disabled={pdfStatus === 'generating'}
+                  className="px-5 py-3 bg-white border border-[#E2E2DC] hover:border-[#141413] text-[#141413] text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer no-print disabled:opacity-60"
                 >
-                  <Printer className="w-4 h-4" aria-hidden="true" />
-                  Cetak / Simpan PDF
+                  {pdfStatus === 'done' ? (
+                    <>
+                      <Check className="w-4 h-4 text-[#0F766E]" aria-hidden="true" />
+                      PDF Siap / Terunduh
+                    </>
+                  ) : (
+                    <>
+                      <Printer className="w-4 h-4" aria-hidden="true" />
+                      {pdfStatus === 'generating'
+                        ? 'Menyiapkan PDF...'
+                        : 'Unduh Panduan PDF'}
+                    </>
+                  )}
                 </button>
               </div>
             </div>
