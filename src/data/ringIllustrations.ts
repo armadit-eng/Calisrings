@@ -1,5 +1,19 @@
 import { DiagramId } from './ringsCurriculum';
 
+export type ExerciseVisualKey =
+  | DiagramId
+  | 'pushup'
+  | 'lsit'
+  | 'skin-the-cat'
+  | 'rollout'
+  | 'iron-cross'
+  | 'pullup'
+  | 'dead-hang'
+  | 'split-squat'
+  | 'hamstring-curl'
+  | 'back-lever'
+  | 'handstand';
+
 export const RING_ILLUSTRATIONS: Record<
   DiagramId,
   { src: string; alt: string }
@@ -28,4 +42,115 @@ export const RING_ILLUSTRATIONS: Record<
     src: '/src/assets/images/rings_front_lever_1796858020956.jpg',
     alt: 'Ilustrasi anatomi Front Lever horizontal dengan lengan terkunci lurus',
   },
+};
+
+export const EXTRA_POSE_IMAGES: Record<
+  ExerciseVisualKey,
+  { src: string; alt: string }
+> = {
+  ...RING_ILLUSTRATIONS,
+  pushup: {
+    src: '/src/assets/images/rings_pushup_1796867706362.jpg',
+    alt: 'Ilustrasi anatomi Ring Push-up dengan garis tubuh lurus hollow',
+  },
+  lsit: {
+    src: '/src/assets/images/rings_lsit_1796867706846.jpg',
+    alt: 'Ilustrasi anatomi Ring L-Sit Hold dengan kaki lurus horizontal',
+  },
+  'skin-the-cat': {
+    src: '/src/assets/images/rings_skin_the_cat_1796867708363.jpg',
+    alt: 'Ilustrasi anatomi Skin the Cat pada gymnastic rings',
+  },
+  rollout: {
+    src: '/src/assets/images/rings_rollout_1796867707860.jpg',
+    alt: 'Ilustrasi anatomi Ring Ab Rollout dan Plank di ring',
+  },
+  'iron-cross': {
+    src: '/src/assets/images/rings_iron_cross_1796867708407.jpg',
+    alt: 'Ilustrasi anatomi Iron Cross pada gymnastic rings',
+  },
+  pullup: {
+    src: '/src/assets/images/rings_pullup_chin_pose_1796868012064.jpg',
+    alt: 'Ilustrasi anatomi Ring Pull-up dengan dada ditarik tinggi ke ring',
+  },
+  'dead-hang': {
+    src: '/src/assets/images/rings_dead_hang_pose_1796868010737.jpg',
+    alt: 'Ilustrasi anatomi Ring Dead Hang dengan lengan lurus menggantung',
+  },
+  'split-squat': {
+    src: '/src/assets/images/rings_bulgarian_squat_pose_1796868012789.jpg',
+    alt: 'Ilustrasi anatomi Ring Bulgarian Split Squat dengan kaki belakang di dalam ring',
+  },
+  'hamstring-curl': {
+    src: '/src/assets/images/rings_hamstring_curl_pose_1796868011968.jpg',
+    alt: 'Ilustrasi anatomi Ring Hamstring Curl dengan tumit di dalam ring',
+  },
+  'back-lever': {
+    src: '/src/assets/images/rings_back_lever_pose_1796868013751.jpg',
+    alt: 'Ilustrasi anatomi Back Lever horizontal menghadap ke bawah',
+  },
+  handstand: {
+    src: '/src/assets/images/rings_handstand_pose_1796868014470.jpg',
+    alt: 'Ilustrasi anatomi Shoulder Stand dan Handstand vertikal di atas ring',
+  },
+};
+
+export const EXERCISE_VISUAL_MAP: Record<string, ExerciseVisualKey> = {
+  // Fase 1
+  'f1-a1': 'support-rto',
+  'f1-a2': 'pushup',
+  'f1-a3': 'pushup',
+  'f1-a4': 'rollout',
+  'f1-b1': 'split-squat',
+  'f1-b2': 'rollout',
+  'f1-b3': 'skin-the-cat',
+  'f1-b4': 'false-grip',
+  'f1-c1': 'dead-hang',
+  'f1-c2': 'ring-row',
+  'f1-c3': 'ring-row',
+  'f1-c4': 'ring-row',
+  'f1-d1': 'ring-dip',
+  'f1-d2': 'pullup',
+  'f1-d3': 'rollout',
+  'f1-d4': 'dead-hang',
+  // Fase 2
+  'f2-a1': 'support-rto',
+  'f2-a2': 'ring-dip',
+  'f2-a3': 'pushup',
+  'f2-a4': 'handstand',
+  'f2-b1': 'lsit',
+  'f2-b2': 'split-squat',
+  'f2-b3': 'hamstring-curl',
+  'f2-c1': 'false-grip',
+  'f2-c2': 'skin-the-cat',
+  'f2-c3': 'pullup',
+  'f2-c4': 'ring-row',
+  'f2-d1': 'iron-cross',
+  'f2-d2': 'false-grip',
+  'f2-d3': 'rollout',
+  // Fase 3
+  'f3-a1': 'muscle-up',
+  'f3-a2': 'ring-dip',
+  'f3-a3': 'pushup',
+  'f3-b1': 'front-lever',
+  'f3-b2': 'back-lever',
+  'f3-b3': 'lsit',
+  'f3-c1': 'pullup',
+  'f3-c2': 'ring-row',
+  'f3-c3': 'front-lever',
+  'f3-d1': 'pushup',
+  'f3-d2': 'handstand',
+  'f3-d3': 'back-lever',
+  // Fase 4
+  'f4-a1': 'iron-cross',
+  'f4-a2': 'pushup',
+  'f4-a3': 'lsit',
+  'f4-b1': 'front-lever',
+  'f4-b2': 'back-lever',
+  'f4-b3': 'front-lever',
+  'f4-c1': 'muscle-up',
+  'f4-c2': 'pullup',
+  'f4-c3': 'pullup',
+  'f4-d1': 'handstand',
+  'f4-d2': 'handstand',
 };

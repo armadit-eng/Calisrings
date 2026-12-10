@@ -42,7 +42,10 @@ export default function App() {
   >(() => {
     try {
       const saved = localStorage.getItem(STORAGE_EXERCISES_KEY);
-      return saved ? JSON.parse(saved) : {};
+      const parsed = saved ? JSON.parse(saved) : null;
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+        ? parsed
+        : {};
     } catch {
       return {};
     }
@@ -52,7 +55,10 @@ export default function App() {
     () => {
       try {
         const saved = localStorage.getItem(STORAGE_GOALS_KEY);
-        return saved ? JSON.parse(saved) : {};
+        const parsed = saved ? JSON.parse(saved) : null;
+        return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+          ? parsed
+          : {};
       } catch {
         return {};
       }

@@ -16,7 +16,7 @@ import {
   PHASES,
   RingExercise,
 } from '../data/ringsCurriculum';
-import { RING_ILLUSTRATIONS } from '../data/ringIllustrations';
+import { ExercisePoseThumbnail } from './ExercisePoseThumbnail';
 
 interface PhaseCurriculumProps {
   selectedPhase: DifficultyLevelId;
@@ -40,7 +40,6 @@ export const PhaseCurriculum: React.FC<PhaseCurriculumProps> = ({
   const [selectedDay, setSelectedDay] = useState<'A' | 'B' | 'C' | 'D'>('A');
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [showSchedule, setShowSchedule] = useState<boolean>(false);
-  const [thumbErrors, setThumbErrors] = useState<Record<string, boolean>>({});
 
   const phase = PHASES.find((p) => p.id === selectedPhase) ?? PHASES[0];
   const session =
@@ -290,15 +289,12 @@ export const PhaseCurriculum: React.FC<PhaseCurriculumProps> = ({
           {session.exercises.map((ex: RingExercise, idx: number) => {
             const isExpanded = !!expandedIds[ex.id];
             const isDone = !!completedExercises[ex.id];
-            const illustration = ex.diagramId
-              ? RING_ILLUSTRATIONS[ex.diagramId]
-              : null;
 
             return (
-              <div key={ex.id} className="p-5 md:p-6">
+              <div key={ex.id} className="p-4 sm:p-6">
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                  {/* Left: Checkbox + Optional Reference Thumbnail + Name + Metadata */}
-                  <div className="flex items-start gap-3.5 min-w-0">
+                  {/* Left: Checkbox + Reference Pose Thumbnail + Name + Metadata */}
+                  <div className="flex items-start gap-3 sm:gap-4 min-w-0">
                     <button
                       type="button"
                       onClick={() => onToggleExercise(ex.id)}
@@ -312,27 +308,25 @@ export const PhaseCurriculum: React.FC<PhaseCurriculumProps> = ({
                       )}
                     </button>
 
-                    {illustration && !thumbErrors[ex.id] && (
-                      <button
-                        type="button"
-                        onClick={() => onOpenDiagram(ex.diagramId!)}
-                        className="w-20 h-20 shrink-0 border border-[#141413] bg-[#EAEAE7] overflow-hidden cursor-pointer hover:opacity-90 transition-opacity hidden sm:block"
-                        title="Lihat ilustrasi & panduan teknik di Inspektor"
-                      >
-                        <img
-                          src={illustration.src}
-                          alt={illustration.alt}
-                          referrerPolicy="no-referrer"
-                          onError={() =>
-                            setThumbErrors((prev) => ({
-                              ...prev,
-                              [ex.id]: true,
-                            }))
-                          }
-                          className="w-full h-full object-cover"
-                        />
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        ex.diagramId
+                          ? onOpenDiagram(ex.diagramId)
+                          : toggleExpand(ex.id)
+                      }
+                      className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 border border-[#141413] bg-[#E3E3E1] overflow-hidden cursor-pointer hover:opacity-90 transition-opacity block"
+                      title={
+                        ex.diagramId
+                          ? 'Lihat ilustrasi & panduan teknik di Inspektor'
+                          : 'Lihat panduan teknik gerakan ini'
+                      }
+                    >
+                      <ExercisePoseThumbnail
+                        exerciseId={ex.id}
+                        exerciseName={ex.name}
+                      />
+                    </button>
 
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-[#575753] mb-1">
@@ -361,8 +355,8 @@ export const PhaseCurriculum: React.FC<PhaseCurriculumProps> = ({
                   </div>
 
                   {/* Right: Tabular Metrics & Expand Trigger */}
-                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-4 lg:gap-6 shrink-0 pl-8 lg:pl-0">
-                    <div className="grid grid-cols-4 gap-4 font-mono text-xs tabular-nums">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 lg:gap-6 shrink-0">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-5 gap-y-2.5 font-mono text-xs tabular-nums">
                       <div>
                         <div className="text-[#787872] text-[10px]">SET</div>
                         <div className="font-bold text-[#141413]">{ex.sets}</div>
