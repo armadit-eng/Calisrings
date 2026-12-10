@@ -44,6 +44,25 @@ jobs:
             sed -i 's/minSdkVersion = [0-9]\+/minSdkVersion = 24/' android/variables.gradle
           fi
           grep -n "minSdkVersion" android/variables.gradle || true
+          python3 - <<'PY'
+          import pathlib
+          mirror_snippet = 'maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }\n        mavenCentral()'
+          for rel in ("android/build.gradle", "android/settings.gradle"):
+              p = pathlib.Path(rel)
+              if p.exists():
+                  txt = p.read_text(encoding="utf-8")
+                  if "maven-central.storage-download.googleapis.com" not in txt:
+                      txt = txt.replace("mavenCentral()", mirror_snippet)
+                      p.write_text(txt, encoding="utf-8")
+          gp = pathlib.Path("android/gradle.properties")
+          if gp.exists():
+              gtxt = gp.read_text(encoding="utf-8")
+              if "preferIPv4Stack" not in gtxt:
+                  gtxt += "\nsystemProp.java.net.preferIPv4Stack=true\n"
+              if "org.gradle.jvmargs" not in gtxt:
+                  gtxt += "org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8\n"
+              gp.write_text(gtxt, encoding="utf-8")
+          PY
 
       - name: Apply custom app icon to Android APK
         run: |
@@ -68,7 +87,7 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon --stacktrace || (sleep 5 && ./gradlew assembleDebug --no-daemon --refresh-dependencies --stacktrace)
 
       - name: Rename APK output
         run: |
