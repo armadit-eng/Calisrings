@@ -45,6 +45,25 @@ jobs:
           fi
           grep -n "minSdkVersion" android/variables.gradle || true
 
+      - name: Apply custom app icon to Android APK
+        run: |
+          if ! command -v convert >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y imagemagick
+          fi
+          RES_DIR="android/app/src/main/res"
+          for spec in "mdpi:48:108" "hdpi:72:162" "xhdpi:96:216" "xxhdpi:144:324" "xxxhdpi:192:432"; do
+            IFS=':' read -r density sz fg <<< "$spec"
+            DIR="$RES_DIR/mipmap-$density"
+            if [ -d "$DIR" ]; then
+              convert public/pwa-512x512.png -resize "${sz}x${sz}" "$DIR/ic_launcher.png"
+              convert public/pwa-512x512.png -resize "${sz}x${sz}" "$DIR/ic_launcher_round.png"
+              convert public/pwa-maskable-512x512.png -resize "${fg}x${fg}" "$DIR/ic_launcher_foreground.png"
+            fi
+          done
+          if [ -f "$RES_DIR/values/ic_launcher_background.xml" ]; then
+            sed -i 's/#[0-9A-Fa-f]\{6\}/#000000/g' "$RES_DIR/values/ic_launcher_background.xml"
+          fi
+
       - name: Build Android APK
         working-directory: android
         run: |
