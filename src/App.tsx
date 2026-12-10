@@ -12,6 +12,7 @@ import {
 import { PhaseCurriculum } from './components/PhaseCurriculum';
 import { TechniqueInspector } from './components/TechniqueInspector';
 import { ProgressionAndFaq } from './components/ProgressionAndFaq';
+import { PWAInstallButton, OfflineIndicator } from './components/PWAInstallButton';
 
 const STORAGE_PHASE_KEY = 'calis_rings_phase_v1';
 const STORAGE_EXERCISES_KEY = 'calis_rings_exercises_v1';
@@ -211,6 +212,7 @@ export default function App() {
                 >
                   Buka Inspektor Teknik
                 </a>
+                <PWAInstallButton />
                 <button
                   type="button"
                   onClick={() => window.print()}
@@ -514,6 +516,7 @@ export default function App() {
           </div>
         </div>
       </footer>
+      <OfflineIndicator />
     </div>
   );
 }
