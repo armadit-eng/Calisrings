@@ -12,7 +12,13 @@ export type ExerciseVisualKey =
   | 'split-squat'
   | 'hamstring-curl'
   | 'back-lever'
-  | 'handstand';
+  | 'handstand'
+  | 'hollow-body'
+  | 'pike-compression'
+  | 'pancake-straddle'
+  | 'shoulder-dislocates'
+  | 'butchers-block'
+  | 'wrist-floor';
 
 export const RING_ILLUSTRATIONS: Record<
   DiagramId,
@@ -93,6 +99,30 @@ export const EXTRA_POSE_IMAGES: Record<
     src: '/src/assets/images/rings_handstand_pose_1796868014470.jpg',
     alt: 'Ilustrasi anatomi Shoulder Stand dan Handstand vertikal di atas ring',
   },
+  'hollow-body': {
+    src: '/src/assets/images/pose_hollow_body_floor_1796901729459.jpg',
+    alt: 'Ilustrasi anatomi Hollow Body Hold dan Hollow Body Rocks di lantai',
+  },
+  'pike-compression': {
+    src: '/src/assets/images/pose_pike_compression_floor_1796901731747.jpg',
+    alt: 'Ilustrasi anatomi Seated Pike Compression Lifts dan Pike Fold di lantai',
+  },
+  'pancake-straddle': {
+    src: '/src/assets/images/pose_pancake_straddle_1796901733192.jpg',
+    alt: 'Ilustrasi anatomi Seated Pancake Straddle dan Straddle Compression Lifts',
+  },
+  'shoulder-dislocates': {
+    src: '/src/assets/images/pose_shoulder_dislocates_1796901733247.jpg',
+    alt: 'Ilustrasi anatomi Shoulder Dislocates dan mobilitas bahu overhead',
+  },
+  'butchers-block': {
+    src: '/src/assets/images/pose_thoracic_butchers_block_1796901732621.jpg',
+    alt: 'Ilustrasi anatomi Butcher Block thoracic dan lat opener stretch',
+  },
+  'wrist-floor': {
+    src: '/src/assets/images/pose_wrist_floor_stretch_1796901732549.jpg',
+    alt: 'Ilustrasi anatomi peregangan pergelangan tangan dan fleksor lengan bawah di lantai',
+  },
 };
 
 export const EXERCISE_VISUAL_MAP: Record<string, ExerciseVisualKey> = {
@@ -153,4 +183,30 @@ export const EXERCISE_VISUAL_MAP: Record<string, ExerciseVisualKey> = {
   'f4-c3': 'pullup',
   'f4-d1': 'handstand',
   'f4-d2': 'handstand',
+  // Warm-Up Protocol
+  'wu-jumping-jacks': 'shoulder-dislocates',
+  'wu-wrist-false-grip': 'wrist-floor',
+  'wu-scapular-dislocates': 'shoulder-dislocates',
+  'wu-scapular-pushups': 'pushup',
+  'wu-scapular-pulls': 'dead-hang',
+  'wu-hollow-body': 'hollow-body',
+  // Mobility & ROM Protocol
+  'mob-pike-fold': 'pike-compression',
+  'mob-pancake': 'pancake-straddle',
+  'mob-butchers-block': 'butchers-block',
+  'mob-shoulder-ext': 'skin-the-cat',
+  'mob-dislocates': 'shoulder-dislocates',
+  'mob-wrist-fg': 'wrist-floor',
+  // Core Compression (Lantai) Protocol
+  'cc-pike-lifts': 'pike-compression',
+  'cc-straddle-lifts': 'pancake-straddle',
+  'cc-single-leg-pike': 'pike-compression',
+  'cc-tuck-to-pike': 'pike-compression',
+  'cc-hollow-rocks': 'hollow-body',
+  'cc-strict-vups': 'hollow-body',
+  // Cool-Down Protocol
+  'cd-bicep-chest': 'iron-cross',
+  'cd-lat-hang': 'dead-hang',
+  'cd-forearm-stretch': 'wrist-floor',
+  'cd-childs-pose': 'butchers-block',
 };

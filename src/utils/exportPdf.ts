@@ -1,6 +1,8 @@
 import { jsPDF } from 'jspdf';
 import {
+  CORE_COMPRESSION_PROTOCOL,
   CORE_PRINCIPLES,
+  MOBILITY_ROM_PROTOCOL,
   PHASES,
   PROGRESSION_PATHS,
   STRAP_HEIGHT_GUIDE,
@@ -114,6 +116,62 @@ export async function exportCalisRingsPdf(): Promise<PdfExportResult> {
       `- ${w.name} (${w.sets} set x ${w.duration}): ${w.note}`,
       { size: 8.5, color: [87, 87, 83], indent: 2, spaceAfter: 1.8 }
     );
+  });
+
+  y += 3;
+  addHeaderBar(
+    '03. MOBILITAS & STRETCHING (RANGE OF MOTION)',
+    'Dilakukan di hari istirahat aktif atau sesudah sesi untuk membuka hamstring, panggul, bahu, dan pergelangan tangan.'
+  );
+  MOBILITY_ROM_PROTOCOL.forEach((m, idx) => {
+    ensureSpace(16);
+    addWrappedText(
+      `${idx + 1}. ${m.name}  |  ${m.sets} set x ${m.duration}  |  ${m.frequency}`,
+      { bold: true, size: 8.8, spaceAfter: 1 }
+    );
+    addWrappedText(`Target: ${m.targetArea}  |  Transfer Skill: ${m.skillTransfer}`, {
+      size: 8.1,
+      color: [15, 118, 110],
+      indent: 3,
+      spaceAfter: 1,
+    });
+    addWrappedText(`${m.cues} (Regresi: ${m.regression})`, {
+      size: 8.1,
+      color: [87, 87, 83],
+      indent: 3,
+      spaceAfter: 2.5,
+    });
+  });
+
+  y += 2;
+  addHeaderBar(
+    '04. CORE COMPRESSION LANTAI (NON-RINGS)',
+    'Mengisolasi kekuatan perut bawah dan hip flexor di lantai tanpa kelelahan bahu atau grip.'
+  );
+  CORE_COMPRESSION_PROTOCOL.forEach((c, idx) => {
+    ensureSpace(16);
+    addWrappedText(
+      `${idx + 1}. ${c.name}  |  ${c.sets} set x ${c.repsOrHold}  |  Rest ${c.rest}`,
+      { bold: true, size: 8.8, spaceAfter: 1 }
+    );
+    addWrappedText(`Transfer Skill: ${c.skillTransfer}`, {
+      size: 8.1,
+      color: [15, 118, 110],
+      indent: 3,
+      spaceAfter: 1,
+    });
+    addWrappedText(c.cues, {
+      size: 8.1,
+      color: [20, 20, 19],
+      indent: 3,
+      spaceAfter: 1,
+    });
+    addWrappedText(`Hindari: ${c.commonMistake}  |  Progresi: ${c.progression}`, {
+      size: 8,
+      color: [87, 87, 83],
+      indent: 3,
+      spaceAfter: 2.5,
+    });
   });
 
   // 4 Phases Curriculum

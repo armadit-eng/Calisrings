@@ -136,12 +136,14 @@ export const STRAP_HEIGHT_GUIDE = [
 
 export const WARMUP_PROTOCOL = [
   {
+    id: 'wu-jumping-jacks',
     name: 'Jumping Jacks / Skip Ringan',
     sets: '2',
     duration: '45 detik',
     note: 'Naikkan suhu inti tubuh dan sirkulasi darah sebelum sendi dibebani.'
   },
   {
+    id: 'wu-wrist-false-grip',
     name: 'Wrist Rotations & False Grip Stretch',
     sets: '2',
     duration: '20 reps / arah',
@@ -149,24 +151,28 @@ export const WARMUP_PROTOCOL = [
     note: 'Putar penuh 360°, lanjutkan dorsal stretch dan palm-up forearm stretch. Wajib untuk support, RTO, dan false grip.'
   },
   {
+    id: 'wu-scapular-dislocates',
     name: 'Scapular Circles & Band Dislocates',
     sets: '2',
     duration: '12 reps',
     note: 'Buka kapsul bahu secara terkontrol dengan lengan tetap lurus.'
   },
   {
+    id: 'wu-scapular-pushups',
     name: 'Ring Scapular Push-ups (Tinggi Pinggul)',
     sets: '2',
     duration: '10 reps',
     note: 'Latih protraksi penuh di puncak dan kontrol retraksi tanpa menekuk siku.'
   },
   {
+    id: 'wu-scapular-pulls',
     name: 'Ring Scapular Pulls (Overhead)',
     sets: '2',
     duration: '8–10 reps',
     note: 'Dari dead hang pasif, tarik skapula ke bawah (depresi) menjauhi telinga.'
   },
   {
+    id: 'wu-hollow-body',
     name: 'Hollow Body Hold (Lantai)',
     sets: '2',
     duration: '20–30 detik',
@@ -176,24 +182,197 @@ export const WARMUP_PROTOCOL = [
 
 export const COOLDOWN_PROTOCOL = [
   {
+    id: 'cd-bicep-chest',
     stretch: 'Bicep & Chest Ring Stretch',
     duration: '45 detik / sisi',
     note: 'Pegang satu ring setinggi bahu, putar badan menjauh perlahan untuk melepas ketegangan bisep dan pektoral.'
   },
   {
+    id: 'cd-lat-hang',
     stretch: 'Lat Hang Stretch (Lutut ditekuk di lantai)',
     duration: '45–60 detik',
     note: 'Pegang kedua ring, dorong dada ke bawah perlahan dengan napas dalam.'
   },
   {
+    id: 'cd-forearm-stretch',
     stretch: 'Forearm Flexor & Extensor Stretch',
     duration: '30 detik / sisi',
     note: 'Rilekskan otot lengan bawah setelah sesi false grip atau pull berat.'
   },
   {
+    id: 'cd-childs-pose',
     stretch: 'Child’s Pose & Thoracic Reach',
     duration: '60 detik',
     note: 'Turunkan detak jantung dan kembalikan mobilitas tulang belakang atas.'
+  }
+];
+
+export interface MobilityStretchItem {
+  id: string;
+  name: string;
+  targetArea: string;
+  skillTransfer: string;
+  sets: string;
+  duration: string;
+  frequency: string;
+  cues: string;
+  regression: string;
+}
+
+export interface CoreCompressionItem {
+  id: string;
+  name: string;
+  level: string;
+  skillTransfer: string;
+  sets: string;
+  repsOrHold: string;
+  rest: string;
+  cues: string;
+  commonMistake: string;
+  progression: string;
+}
+
+export const MOBILITY_ROM_PROTOCOL: MobilityStretchItem[] = [
+  {
+    id: 'mob-pike-fold',
+    name: 'Pike Fold & Contract-Relax Hamstring',
+    targetArea: 'Hamstring & Punggung Bawah',
+    skillTransfer: 'Ring L-Sit, Hanging Leg Raise, Pike Skin the Cat',
+    sets: '3',
+    duration: '30–45 dtk + 5 dtk kontraksi',
+    frequency: '3–4× / minggu (Rest Day / Post-Sesi)',
+    cues: 'Duduk atau berdiri dengan lutut lurus penuh, lipat tubuh dari sendi panggul (bukan membungkukkan punggung atas). Tekan tumit ke lantai selama 5 detik (kontraksi), lalu hembuskan napas dan lipat lebih dalam.',
+    regression: 'Gunakan yoga block atau gulungan handuk di bawah pinggul saat duduk agar panggul mudah condong ke depan.'
+  },
+  {
+    id: 'mob-pancake',
+    name: 'Seated Pancake Straddle Mobility',
+    targetArea: 'Adduktor Paha Dalam & Panggul',
+    skillTransfer: 'Straddle Front/Back Lever, Straddle L-Sit, Press to Handstand',
+    sets: '3',
+    duration: '45 detik / set',
+    frequency: '3× / minggu',
+    cues: 'Buka kedua kaki selebar mungkin, arahkan jari kaki ke atas (bukan jatuh ke depan). Jaga punggung tetap rata saat mendorong dada ke arah lantai.',
+    regression: 'Duduk di atas alas setinggi 5–10 cm dan tekuk lutut sedikit sambil perlahan menggeser tangan ke depan.'
+  },
+  {
+    id: 'mob-butchers-block',
+    name: 'Butcher’s Block Thoracic & Lat Opener',
+    targetArea: 'Tulang Belakang Atas (Thoracic) & Lat',
+    skillTransfer: 'Ring Handstand, Overhead Pull, German Hang Prep',
+    sets: '3',
+    duration: '40 detik / set',
+    frequency: '3–4× / minggu',
+    cues: 'Letakkan kedua siku di atas bangku/kotak sambil memegang tongkat atau handuk, berlutut mundur lalu dorong dada turun ke lantai tanpa melengkungkan pinggang bawah berlebihan.',
+    regression: 'Kurangi jarak berlutut atau lakukan di dinding (wall thoracic extension) dengan kedua telapak tangan menempel.'
+  },
+  {
+    id: 'mob-shoulder-ext',
+    name: 'Seated / Wall Shoulder Extension Stretch',
+    targetArea: 'Bahu Depan, Bisep & Kapsul Ekstensi',
+    skillTransfer: 'Kedalaman Ring Dip, Back Lever, German Hang',
+    sets: '3',
+    duration: '30–40 detik / set',
+    frequency: '3× / minggu',
+    cues: 'Duduk kaki lurus, letakkan kedua telapak tangan jauh di belakang pinggul dengan jari mengarah ke belakang. Geser pinggul maju perlahan hingga terasa tarikan nyaman di bahu depan.',
+    regression: 'Arahkan jari tangan ke samping (bukan lurus ke belakang) dan tekuk lutut untuk mengurangi beban tarikan.'
+  },
+  {
+    id: 'mob-dislocates',
+    name: 'Banded Shoulder Dislocates & Scapular CARs',
+    targetArea: 'Kapsul Bahu 360° & Skapula',
+    skillTransfer: 'Skin the Cat, RTO Support, Iron Cross Prep',
+    sets: '2–3',
+    duration: '10–12 reps pelan',
+    frequency: 'Setiap sebelum latihan / Rest Day',
+    cues: 'Pegang resistance band atau tongkat kayu cukup lebar dengan siku terkunci lurus. Ayunkan perlahan melewati kepala ke belakang pinggul tanpa mengangkat bahu ke telinga.',
+    regression: 'Lebarkan jarak pegangan tangan pada band/tongkat hingga seluruh lintasan 360° terasa mulus tanpa nyeri jepit.'
+  },
+  {
+    id: 'mob-wrist-fg',
+    name: 'Deep Wrist Extension & False Grip Conditioning',
+    targetArea: 'Pergelangan Tangan & Fleksor Lengan Bawah',
+    skillTransfer: 'False Grip Pull-up, Strict Muscle-Up, RTO 45°',
+    sets: '2–3',
+    duration: '30 detik / posisi',
+    frequency: '4× / minggu',
+    cues: 'Di posisi berlutut lantai, condongkan bahu melewati telapak tangan (jari mengarah ke depan, samping, lalu ke lutut). Lanjutkan dengan punggung tangan menempel ringan di matras untuk meregangkan ekstensor.',
+    regression: 'Kurangi sudut condong tubuh ke depan atau letakkan lutut lebih dekat ke telapak tangan untuk mengatur intensitas.'
+  }
+];
+
+export const CORE_COMPRESSION_PROTOCOL: CoreCompressionItem[] = [
+  {
+    id: 'cc-pike-lifts',
+    name: 'Seated Pike Compression Lifts (Lantai)',
+    level: 'Level 1–3 · Tanpa Ring',
+    skillTransfer: 'Ring L-Sit, V-Sit, Toes-to-Rings',
+    sets: '3–4',
+    repsOrHold: '10–15 reps + 5 dtk hold puncak',
+    rest: '60 detik',
+    cues: 'Duduk kaki lurus rapat di lantai, letakkan ujung jari tangan di samping paha/lutut. Kencangkan paha depan (quads) lalu angkat kedua tumit serentak setinggi mungkin tanpa memiringkan badan ke belakang.',
+    commonMistake: 'Menekuk lutut atau merebahkan punggung jauh ke belakang agar kaki terlihat terangkat.',
+    progression: 'Geser posisi tangan lebih maju mendekati pergelangan kaki untuk memperberat tuas kompresi.'
+  },
+  {
+    id: 'cc-straddle-lifts',
+    name: 'Seated Straddle Compression Lifts (Lantai)',
+    level: 'Level 1–3 · Tanpa Ring',
+    skillTransfer: 'Straddle L-Sit, Straddle Press to Handstand',
+    sets: '3–4',
+    repsOrHold: '10–12 reps + 5 dtk hold puncak',
+    rest: '60 detik',
+    cues: 'Duduk dalam posisi kaki straddle lebar, letakkan kedua tangan di lantai di depan selangkangan. Condongkan dada sedikit ke depan, lalu angkat kedua kaki lurus bersamaan menggunakan otot perut bawah dan hip flexor.',
+    commonMistake: 'Lutut tertekuk saat terangkat atau kaki mengayun dari momentum punggung.',
+    progression: 'Tahan 10 detik di ketinggian maksimal atau majukan telapak tangan 5–10 cm lebih ke depan.'
+  },
+  {
+    id: 'cc-single-leg-pike',
+    name: 'Single-Leg Pike Compression Alternating',
+    level: 'Level 1 (Fondasi) · Tanpa Ring',
+    skillTransfer: 'Fondasi Hip Flexor sebelum Pike 2 Kaki',
+    sets: '3',
+    repsOrHold: '8–10 reps / kaki',
+    rest: '45 detik',
+    cues: 'Duduk tegak dengan kedua kaki lurus, tangan di samping lutut. Angkat satu kaki lurus setinggi mungkin dengan jari kaki runcing, tahan 2 detik di puncak, lalu turunkan terkontrol sebelum ganti sisi.',
+    commonMistake: 'Menahan napas sambil kram di paha atas karena badan terlalu membungkuk.',
+    progression: 'Gabungkan menjadi pengangkatan dua kaki bersamaan (Seated Pike Compression Lifts).'
+  },
+  {
+    id: 'cc-tuck-to-pike',
+    name: 'Tuck-to-Pike Compression Pulses',
+    level: 'Level 2–3 · Tanpa Ring',
+    skillTransfer: 'Transisi Tuck L-Sit menuju Full L-Sit',
+    sets: '3',
+    repsOrHold: '8–12 reps pelan',
+    rest: '60 detik',
+    cues: 'Duduk dengan lutut ditekuk rapat ke dada (tumit mengambang dari lantai) dan tangan di samping paha. Luruskan kedua kaki ke depan setinggi mungkin tanpa menjatuhkan tumit, lalu tarik kembali ke dada.',
+    commonMistake: 'Menjatuhkan tumit terlalu rendah saat meluruskan kaki sehingga kompresi perut terlepas.',
+    progression: 'Tahan posisi kaki lurus 3 detik di setiap repetisi sebelum kembali ke posisi tuck.'
+  },
+  {
+    id: 'cc-hollow-rocks',
+    name: 'Hollow Body Rocks (Lantai)',
+    level: 'Level 1–4 · Tanpa Ring',
+    skillTransfer: 'Ring Plank, Ring Ab Rollout, Front Lever Alignment',
+    sets: '3',
+    repsOrHold: '15–25 ayunan rapi',
+    rest: '60 detik',
+    cues: 'Berbaring telentang, tempelkan punggung bawah 100% rapat ke lantai (posterior pelvic tilt). Angkat bahu dan kaki lurus sedikit dari lantai lalu ayun tubuh seperti perahu tanpa memutus kelengkungan hollow.',
+    commonMistake: 'Punggung bawah terangkat dari lantai membentuk celah sehingga beban pindah ke pinggang.',
+    progression: 'Luruskan kedua lengan sejajar telinga di atas kepala untuk memperpanjang tuas beban.'
+  },
+  {
+    id: 'cc-strict-vups',
+    name: 'Strict Floor V-Ups & 3s Negative',
+    level: 'Level 2–4 · Tanpa Ring',
+    skillTransfer: 'Strict Toes-to-Rings & Kompresi Dinamis',
+    sets: '3',
+    repsOrHold: '8–12 reps (turun 3 dtk)',
+    rest: '75 detik',
+    cues: 'Mulai dari posisi hollow body di lantai, lipat tubuh bagian atas dan kaki lurus secara bersamaan hingga ujung jari menyentuh tulang kering/pergelangan kaki, lalu turunkan perlahan 3 detik.',
+    commonMistake: 'Menghentakkan leher ke depan atau menekuk lutut saat naik.',
+    progression: 'Lakukan V-Up tanpa menyentuhkan tumit dan belikat ke lantai di antara repetisi.'
   }
 ];
 
@@ -216,9 +395,9 @@ export const PHASES: TrainingPhase[] = [
     ],
     schedule: [
       { day: 'Senin', session: 'Hari A', focus: 'Push, Support Stability & Scapular Protraction', duration: '45–55 mnt' },
-      { day: 'Selasa', session: 'Istirahat', focus: 'Jalan santai & peregangan pergelangan tangan', duration: '—', isRest: true },
+      { day: 'Selasa', session: 'Istirahat Aktif', focus: 'Mobilitas ROM & Core Compression (Lantai) — Protokol', duration: '20–25 mnt', isRest: true },
       { day: 'Rabu', session: 'Hari B', focus: 'Core Compression, Legs & Tendon Conditioning', duration: '45–50 mnt' },
-      { day: 'Kamis', session: 'Istirahat', focus: 'Pemulihan jaringan ikat & mobilitas bahu', duration: '—', isRest: true },
+      { day: 'Kamis', session: 'Istirahat Aktif', focus: 'Mobilitas bahu, pike stretch & pemulihan jaringan ikat', duration: '15–20 mnt', isRest: true },
       { day: 'Jumat', session: 'Hari C', focus: 'Pull Mechanics, Ring Row & Scapular Depression', duration: '45–55 mnt' },
       { day: 'Sabtu', session: 'Hari D', focus: 'Full Body Control & Assisted Dip Eccentrics', duration: '50–60 mnt' },
       { day: 'Minggu', session: 'Istirahat', focus: 'Recovery penuh, tidur 7–9 jam', duration: '—', isRest: true }
@@ -590,9 +769,9 @@ export const PHASES: TrainingPhase[] = [
     ],
     schedule: [
       { day: 'Senin', session: 'Hari A', focus: 'RTO Support Skill & Ring Dip / Push-up', duration: '50–60 mnt' },
-      { day: 'Selasa', session: 'Istirahat', focus: 'Mobilitas pergelangan & bahu ringan', duration: '—', isRest: true },
+      { day: 'Selasa', session: 'Istirahat Aktif', focus: 'Mobilitas ROM & Core Compression (Lantai) — Protokol', duration: '20–25 mnt', isRest: true },
       { day: 'Rabu', session: 'Hari B', focus: 'Ring L-Sit Progression & Lower Body', duration: '50–60 mnt' },
-      { day: 'Kamis', session: 'Istirahat', focus: 'Pemulihan aktif & jalan santai', duration: '—', isRest: true },
+      { day: 'Kamis', session: 'Istirahat Aktif', focus: 'Pancake/Pike mobility, pemulihan aktif & jalan santai', duration: '20 mnt', isRest: true },
       { day: 'Jumat', session: 'Hari C', focus: 'False Grip Pull-up & Skin the Cat', duration: '50–60 mnt' },
       { day: 'Sabtu', session: 'Hari D', focus: 'Hypertrophy & Ring Conditioning', duration: '55–65 mnt' },
       { day: 'Minggu', session: 'Istirahat', focus: 'Recovery penuh', duration: '—', isRest: true }
@@ -928,9 +1107,9 @@ export const PHASES: TrainingPhase[] = [
     ],
     schedule: [
       { day: 'Senin', session: 'Hari A', focus: 'Strict Muscle-Up Skill & Bulgarian Dip', duration: '60–70 mnt' },
-      { day: 'Selasa', session: 'Istirahat', focus: 'Perawatan tendon siku & wrist mobility', duration: '—', isRest: true },
+      { day: 'Selasa', session: 'Istirahat Aktif', focus: 'Mobilitas ROM, wrist & Core Compression (Lantai)', duration: '20–25 mnt', isRest: true },
       { day: 'Rabu', session: 'Hari B', focus: 'Tuck Front/Back Lever & Ring L-Sit', duration: '55–65 mnt' },
-      { day: 'Kamis', session: 'Istirahat', focus: 'Recovery aktif & stretching bahu', duration: '—', isRest: true },
+      { day: 'Kamis', session: 'Istirahat Aktif', focus: 'Shoulder extension, thoracic & pike stretching', duration: '20 mnt', isRest: true },
       { day: 'Jumat', session: 'Hari C', focus: 'Archer Ring Row, Chest-to-Ring & Pull Power', duration: '55–65 mnt' },
       { day: 'Sabtu', session: 'Hari D', focus: 'Archer Ring Push-up, Shoulder Stand & Volume', duration: '60–70 mnt' },
       { day: 'Minggu', session: 'Istirahat', focus: 'Recovery penuh', duration: '—', isRest: true }
@@ -1223,9 +1402,9 @@ export const PHASES: TrainingPhase[] = [
     ],
     schedule: [
       { day: 'Senin', session: 'Hari A', focus: 'RTO Pseudo Planche & Iron Cross Prep', duration: '65–75 mnt' },
-      { day: 'Selasa', session: 'Istirahat', focus: 'Prehab tendon siku, rotator cuff & mobilitas', duration: '—', isRest: true },
+      { day: 'Selasa', session: 'Istirahat Aktif', focus: 'Prehab tendon, Mobilitas ROM & Core Compression Lantai', duration: '25 mnt', isRest: true },
       { day: 'Rabu', session: 'Hari B', focus: 'Straddle/Full Front Lever & Supinated Back Lever', duration: '60–75 mnt' },
-      { day: 'Kamis', session: 'Istirahat', focus: 'Pemulihan saraf & tidur optimal', duration: '—', isRest: true },
+      { day: 'Kamis', session: 'Istirahat Aktif', focus: 'Pemulihan saraf, Pancake/Pike stretch & tidur optimal', duration: '20 mnt', isRest: true },
       { day: 'Jumat', session: 'Hari C', focus: 'L-Sit Muscle-Up & One-Arm Pull Progression', duration: '65–75 mnt' },
       { day: 'Sabtu', session: 'Hari D', focus: 'Bent-Arm Press to Handstand & Ring Mastery', duration: '60–75 mnt' },
       { day: 'Minggu', session: 'Istirahat', focus: 'Recovery penuh', duration: '—', isRest: true }
@@ -1728,5 +1907,9 @@ export const RINGS_FAQ = [
   {
     q: 'Di mana saja ring bisa dipasang jika berlatih di rumah?',
     a: 'Ring dapat digantung di pull-up bar kokoh, balok kayu/beton langit-langit yang teruji, tiang gawang atau palang taman calisthenics, maupun dahan pohon yang kuat dan rata. Pastikan jarak antar dua tali sekitar 50 cm dan bebas dari benda tajam di bawahnya.'
+  },
+  {
+    q: 'Kenapa Core Compression dan Mobilitas ROM dilatih terpisah di lantai (tanpa ring)?',
+    a: 'Di atas ring, bahu, trisep, dan genggaman tangan sering lelah duluan sebelum otot perut bawah dan hip flexor mencapai batas kerjanya. Melatih Seated Pike/Straddle Lifts di lantai mengisolasi kekuatan kompresi secara murni, sementara stretching terarah membuka ROM hamstring, pinggul, dan bahu yang langsung mempermudah L-Sit, Ring Dip dalam, hingga Muscle-Up dan Lever.'
   }
 ];
