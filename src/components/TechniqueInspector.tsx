@@ -167,7 +167,7 @@ export const TechniqueInspector: React.FC<TechniqueInspectorProps> = ({
             </div>
 
             {viewMode === 'illustration' && !imgError[guide.id] ? (
-              <div className="relative w-full aspect-[4/3] bg-[#EAEAE7] border border-[#141413] overflow-hidden flex items-center justify-center">
+              <div className="relative w-full aspect-[4/3] bg-[#E3E3E1] border border-[#141413] overflow-hidden flex items-center justify-center">
                 <img
                   src={illustration.src}
                   alt={illustration.alt}

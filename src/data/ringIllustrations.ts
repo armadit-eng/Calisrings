@@ -9,8 +9,8 @@ export const RING_ILLUSTRATIONS: Record<
     alt: 'Ilustrasi anatomi Ring Support Hold dengan posisi Rings Turned Out (RTO)',
   },
   'false-grip': {
-    src: '/src/assets/images/rings_false_grip_1796858020793.jpg',
-    alt: 'Ilustrasi anatomi False Grip pada gymnastic rings dengan pergelangan tangan di atas cincin',
+    src: '/src/assets/images/rings_false_grip_side_1796867031001.jpg',
+    alt: 'Ilustrasi anatomi False Grip menggantung di bawah ring dengan pergelangan tangan terlipat di atas lengkungan bawah ring',
   },
   'ring-dip': {
     src: '/src/assets/images/rings_dip_1796858019623.jpg',
