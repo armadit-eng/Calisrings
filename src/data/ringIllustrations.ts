@@ -32,32 +32,26 @@ export interface IllustrationMedia {
 export const RING_ILLUSTRATIONS: Record<DiagramId, IllustrationMedia> = {
   'support-rto': {
     src: '/src/assets/images/rings_support_rto_1796858020967.jpg',
-    videoSrc: '/src/assets/videos/support-rto.mp4',
     alt: 'Ilustrasi anatomi Ring Support Hold dengan posisi Rings Turned Out (RTO)',
   },
   'false-grip': {
     src: '/src/assets/images/rings_false_grip_side_1796867031001.jpg',
-    videoSrc: '/src/assets/videos/false-grip.mp4',
     alt: 'Ilustrasi anatomi False Grip menggantung di bawah ring dengan pergelangan tangan terlipat di atas lengkungan bawah ring',
   },
   'ring-dip': {
     src: '/src/assets/images/rings_dip_1796858019623.jpg',
-    videoSrc: '/src/assets/videos/ring-dip.mp4',
     alt: 'Ilustrasi anatomi posisi bawah Ring Dip dengan siku rapat dan bahu sejajar ring',
   },
   'ring-row': {
     src: '/src/assets/images/rings_row_supine_1796865165011.jpg',
-    videoSrc: '/src/assets/videos/ring-row.mp4',
     alt: 'Ilustrasi anatomi Ring Row supine menghadap ke atas dengan garis tubuh lurus',
   },
   'muscle-up': {
     src: '/src/assets/images/rings_muscle_up_1796858021181.jpg',
-    videoSrc: '/src/assets/videos/muscle-up.mp4',
     alt: 'Ilustrasi anatomi fase transisi Strict Ring Muscle-Up di atas cincin ring',
   },
   'front-lever': {
     src: '/src/assets/images/rings_front_lever_1796858020956.jpg',
-    videoSrc: '/src/assets/videos/front-lever.mp4',
     alt: 'Ilustrasi anatomi Front Lever horizontal dengan lengan terkunci lurus',
   },
 };
@@ -66,87 +60,70 @@ export const EXTRA_POSE_IMAGES: Record<ExerciseVisualKey, IllustrationMedia> = {
   ...RING_ILLUSTRATIONS,
   pushup: {
     src: '/src/assets/images/rings_pushup_1796867706362.jpg',
-    videoSrc: '/src/assets/videos/pushup.mp4',
     alt: 'Ilustrasi anatomi Ring Push-up dengan garis tubuh lurus hollow',
   },
   lsit: {
     src: '/src/assets/images/rings_lsit_1796867706846.jpg',
-    videoSrc: '/src/assets/videos/lsit.mp4',
     alt: 'Ilustrasi anatomi Ring L-Sit Hold dengan kaki lurus horizontal',
   },
   'skin-the-cat': {
     src: '/src/assets/images/rings_skin_the_cat_1796867708363.jpg',
-    videoSrc: '/src/assets/videos/skin-the-cat.mp4',
     alt: 'Ilustrasi anatomi Skin the Cat pada gymnastic rings',
   },
   rollout: {
     src: '/src/assets/images/rings_rollout_1796867707860.jpg',
-    videoSrc: '/src/assets/videos/rollout.mp4',
     alt: 'Ilustrasi anatomi Ring Ab Rollout dan Plank di ring',
   },
   'iron-cross': {
     src: '/src/assets/images/rings_iron_cross_1796867708407.jpg',
-    videoSrc: '/src/assets/videos/iron-cross.mp4',
     alt: 'Ilustrasi anatomi Iron Cross pada gymnastic rings',
   },
   pullup: {
     src: '/src/assets/images/rings_pullup_chin_pose_1796868012064.jpg',
-    videoSrc: '/src/assets/videos/pullup.mp4',
     alt: 'Ilustrasi anatomi Ring Pull-up dengan dada ditarik tinggi ke ring',
   },
   'dead-hang': {
     src: '/src/assets/images/rings_dead_hang_pose_1796868010737.jpg',
-    videoSrc: '/src/assets/videos/dead-hang.mp4',
     alt: 'Ilustrasi anatomi Ring Dead Hang dengan lengan lurus menggantung',
   },
   'split-squat': {
     src: '/src/assets/images/rings_bulgarian_squat_pose_1796868012789.jpg',
-    videoSrc: '/src/assets/videos/split-squat.mp4',
     alt: 'Ilustrasi anatomi Ring Bulgarian Split Squat dengan kaki belakang di dalam ring',
   },
   'hamstring-curl': {
     src: '/src/assets/images/rings_hamstring_curl_pose_1796868011968.jpg',
-    videoSrc: '/src/assets/videos/hamstring-curl.mp4',
     alt: 'Ilustrasi anatomi Ring Hamstring Curl dengan tumit di dalam ring',
   },
   'back-lever': {
     src: '/src/assets/images/rings_back_lever_pose_1796868013751.jpg',
-    videoSrc: '/src/assets/videos/back-lever.mp4',
     alt: 'Ilustrasi anatomi Back Lever horizontal menghadap ke bawah',
   },
   handstand: {
     src: '/src/assets/images/rings_handstand_pose_1796868014470.jpg',
-    videoSrc: '/src/assets/videos/handstand.mp4',
     alt: 'Ilustrasi anatomi Shoulder Stand dan Handstand vertikal di atas ring',
   },
   'hollow-body': {
     src: '/src/assets/images/pose_hollow_body_floor_1796901729459.jpg',
-    videoSrc: '/src/assets/videos/hollow-body.mp4',
     alt: 'Ilustrasi anatomi Hollow Body Hold dan Hollow Body Rocks di lantai',
   },
   'pike-compression': {
     src: '/src/assets/images/pose_pike_compression_floor_1796901731747.jpg',
-    videoSrc: '/src/assets/videos/pike-compression.mp4',
     alt: 'Ilustrasi anatomi Seated Pike Compression Lifts dan Pike Fold di lantai',
   },
   'pancake-straddle': {
     src: '/src/assets/images/pose_pancake_straddle_1796901733192.jpg',
-    videoSrc: '/src/assets/videos/pancake-straddle.mp4',
     alt: 'Ilustrasi anatomi Seated Pancake Straddle dan Straddle Compression Lifts',
   },
   'shoulder-dislocates': {
     src: '/src/assets/images/pose_shoulder_dislocates_1796901733247.jpg',
-    videoSrc: '/src/assets/videos/shoulder-dislocates.mp4',
     alt: 'Ilustrasi anatomi Shoulder Dislocates dan mobilitas bahu overhead',
   },
   'butchers-block': {
     src: '/src/assets/images/pose_thoracic_butchers_block_1796901732621.jpg',
-    videoSrc: '/src/assets/videos/butchers-block.mp4',
     alt: 'Ilustrasi anatomi Butcher Block thoracic dan lat opener stretch',
   },
   'wrist-floor': {
     src: '/src/assets/images/pose_wrist_floor_stretch_1796901732549.jpg',
-    videoSrc: '/src/assets/videos/wrist-floor.mp4',
     alt: 'Ilustrasi anatomi peregangan pergelangan tangan dan fleksor lengan bawah di lantai',
   },
 };
