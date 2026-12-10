@@ -913,6 +913,7 @@ export default function App() {
               <ExercisePoseThumbnail
                 exerciseId={previewPose.id}
                 exerciseName={previewPose.name}
+                variant="full"
               />
             </div>
           </div>

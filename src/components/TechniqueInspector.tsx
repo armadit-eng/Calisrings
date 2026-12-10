@@ -34,6 +34,8 @@ export const TechniqueInspector: React.FC<TechniqueInspectorProps> = ({
 }) => {
   const [viewMode, setViewMode] = useState<ViewMode>('illustration');
   const [imgError, setImgError] = useState<Record<string, boolean>>({});
+  const [videoError, setVideoError] = useState<Record<string, boolean>>({});
+  const [isVideoPlaying, setIsVideoPlaying] = useState<boolean>(true);
   const [presetSeconds, setPresetSeconds] = useState<number>(30);
   const [secondsLeft, setSecondsLeft] = useState<number>(30);
   const [isRunning, setIsRunning] = useState<boolean>(false);
@@ -41,6 +43,8 @@ export const TechniqueInspector: React.FC<TechniqueInspectorProps> = ({
   const guide =
     TECHNIQUE_GUIDES.find((g) => g.id === selectedId) ?? TECHNIQUE_GUIDES[0];
   const illustration = RING_ILLUSTRATIONS[guide.id];
+  const hasVideo = Boolean(illustration.videoSrc) && !videoError[guide.id];
+  const activeImgSrc = illustration.gifSrc || illustration.src;
   const isWrongMode = viewMode === 'wrong';
 
   useEffect(() => {
@@ -166,24 +170,72 @@ export const TechniqueInspector: React.FC<TechniqueInspectorProps> = ({
               </span>
             </div>
 
-            {viewMode === 'illustration' && !imgError[guide.id] ? (
+            {viewMode === 'illustration' && (!imgError[guide.id] || hasVideo) ? (
               <div className="relative w-full aspect-[4/3] bg-[#E3E3E1] border border-[#141413] overflow-hidden flex items-center justify-center">
-                <img
-                  src={illustration.src}
-                  alt={illustration.alt}
-                  referrerPolicy="no-referrer"
-                  onError={() =>
-                    setImgError((prev) => ({ ...prev, [guide.id]: true }))
-                  }
-                  className="w-full h-full object-contain"
-                />
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+                {hasVideo && illustration.videoSrc ? (
+                  <video
+                    key={illustration.videoSrc}
+                    src={illustration.videoSrc}
+                    poster={illustration.src}
+                    autoPlay={isVideoPlaying}
+                    loop
+                    muted
+                    playsInline
+                    onPlay={() => setIsVideoPlaying(true)}
+                    onPause={() => setIsVideoPlaying(false)}
+                    onError={() =>
+                      setVideoError((prev) => ({ ...prev, [guide.id]: true }))
+                    }
+                    aria-label={illustration.alt}
+                    className="w-full h-full object-contain"
+                    ref={(el) => {
+                      if (!el) return;
+                      if (isVideoPlaying && el.paused) {
+                        void el.play().catch(() => {});
+                      } else if (!isVideoPlaying && !el.paused) {
+                        el.pause();
+                      }
+                    }}
+                  />
+                ) : (
+                  <img
+                    src={activeImgSrc}
+                    alt={illustration.alt}
+                    referrerPolicy="no-referrer"
+                    onError={() =>
+                      setImgError((prev) => ({ ...prev, [guide.id]: true }))
+                    }
+                    className="w-full h-full object-contain"
+                  />
+                )}
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
                   <span className="bg-white/95 border border-[#E2E2DC] px-2.5 py-1 font-mono text-[10px] font-bold text-[#0F766E]">
-                    POSTUR IDEAL · REFERENSI ANATOMI
+                    POSTUR IDEAL · {hasVideo ? 'VIDEO LOOP' : activeImgSrc.toLowerCase().endsWith('.gif') ? 'ANIMASI GIF' : 'REFERENSI ANATOMI'}
                   </span>
-                  <span className="bg-white/95 border border-[#E2E2DC] px-2.5 py-1 font-mono text-[10px] text-[#575753]">
-                    CALIS RINGS
-                  </span>
+                  <div className="flex items-center gap-2">
+                    {hasVideo && (
+                      <button
+                        type="button"
+                        onClick={() => setIsVideoPlaying((p) => !p)}
+                        className="pointer-events-auto bg-[#141413] text-[#C4F500] px-2.5 py-1 font-mono text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        {isVideoPlaying ? (
+                          <>
+                            <Pause className="w-3 h-3" aria-hidden="true" />
+                            JEDA VIDEO
+                          </>
+                        ) : (
+                          <>
+                            <Play className="w-3 h-3" aria-hidden="true" />
+                            PUTAR VIDEO
+                          </>
+                        )}
+                      </button>
+                    )}
+                    <span className="bg-white/95 border border-[#E2E2DC] px-2.5 py-1 font-mono text-[10px] text-[#575753]">
+                      CALIS RINGS
+                    </span>
+                  </div>
                 </div>
               </div>
             ) : (
