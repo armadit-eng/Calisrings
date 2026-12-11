@@ -32,26 +32,32 @@ export interface IllustrationMedia {
 export const RING_ILLUSTRATIONS: Record<DiagramId, IllustrationMedia> = {
   'support-rto': {
     src: '/src/assets/images/rings_support_rto_1796858020967.jpg',
+    videoSrc: '/src/assets/videos/support-rto.mp4',
     alt: 'Ilustrasi anatomi Ring Support Hold dengan posisi Rings Turned Out (RTO)',
   },
   'false-grip': {
     src: '/src/assets/images/rings_false_grip_side_1796867031001.jpg',
+    videoSrc: '/src/assets/videos/false-grip.mp4',
     alt: 'Ilustrasi anatomi False Grip menggantung di bawah ring dengan pergelangan tangan terlipat di atas lengkungan bawah ring',
   },
   'ring-dip': {
     src: '/src/assets/images/rings_dip_1796858019623.jpg',
+    videoSrc: '/src/assets/videos/ring-dip.mp4',
     alt: 'Ilustrasi anatomi posisi bawah Ring Dip dengan siku rapat dan bahu sejajar ring',
   },
   'ring-row': {
     src: '/src/assets/images/rings_row_supine_1796865165011.jpg',
+    videoSrc: '/src/assets/videos/ring-row.mp4',
     alt: 'Ilustrasi anatomi Ring Row supine menghadap ke atas dengan garis tubuh lurus',
   },
   'muscle-up': {
     src: '/src/assets/images/rings_muscle_up_1796858021181.jpg',
+    videoSrc: '/src/assets/videos/muscle-up.mp4',
     alt: 'Ilustrasi anatomi fase transisi Strict Ring Muscle-Up di atas cincin ring',
   },
   'front-lever': {
     src: '/src/assets/images/rings_front_lever_1796858020956.jpg',
+    videoSrc: '/src/assets/videos/front-lever.mp4',
     alt: 'Ilustrasi anatomi Front Lever horizontal dengan lengan terkunci lurus',
   },
 };
