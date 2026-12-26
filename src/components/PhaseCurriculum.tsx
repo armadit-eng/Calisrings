@@ -9,6 +9,7 @@ import {
   ArrowDownLeft,
   ArrowUpRight,
   Crosshair,
+  Maximize2,
 } from 'lucide-react';
 import {
   DifficultyLevelId,
@@ -26,6 +27,7 @@ interface PhaseCurriculumProps {
   completedGoals: Record<string, boolean>;
   onToggleGoal: (id: string) => void;
   onOpenDiagram: (id: DiagramId) => void;
+  onPreviewPose?: (pose: { id: string; name: string }) => void;
 }
 
 export const PhaseCurriculum: React.FC<PhaseCurriculumProps> = ({
@@ -36,6 +38,7 @@ export const PhaseCurriculum: React.FC<PhaseCurriculumProps> = ({
   completedGoals,
   onToggleGoal,
   onOpenDiagram,
+  onPreviewPose,
 }) => {
   const [selectedDay, setSelectedDay] = useState<'A' | 'B' | 'C' | 'D'>('A');
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
@@ -310,16 +313,20 @@ export const PhaseCurriculum: React.FC<PhaseCurriculumProps> = ({
 
                     <button
                       type="button"
-                      onClick={() =>
-                        ex.diagramId
-                          ? onOpenDiagram(ex.diagramId)
-                          : toggleExpand(ex.id)
-                      }
+                      onClick={() => {
+                        if (ex.diagramId) {
+                          onOpenDiagram(ex.diagramId);
+                        } else if (onPreviewPose) {
+                          onPreviewPose({ id: ex.id, name: ex.name });
+                        } else {
+                          toggleExpand(ex.id);
+                        }
+                      }}
                       className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 border border-[#141413] bg-[#E3E3E1] overflow-hidden cursor-pointer hover:opacity-90 transition-opacity block"
                       title={
                         ex.diagramId
-                          ? 'Lihat ilustrasi & panduan teknik di Inspektor'
-                          : 'Lihat panduan teknik gerakan ini'
+                          ? 'Lihat video & blueprint teknik di Inspektor'
+                          : 'Perbesar video / ilustrasi gerakan'
                       }
                     >
                       <ExercisePoseThumbnail
@@ -449,15 +456,26 @@ export const PhaseCurriculum: React.FC<PhaseCurriculumProps> = ({
                         </p>
                       </div>
 
-                      {ex.diagramId && (
+                      {ex.diagramId ? (
                         <button
                           type="button"
                           onClick={() => onOpenDiagram(ex.diagramId!)}
                           className="w-full py-2.5 px-4 bg-[#C4F500] border border-[#141413] text-[#141413] text-xs font-bold inline-flex items-center justify-center gap-2 hover:bg-[#b8e600] transition-colors cursor-pointer no-print"
                         >
                           <Crosshair className="w-3.5 h-3.5" aria-hidden="true" />
-                          Buka Ilustrasi &amp; Blueprint di Inspektor
+                          Buka Video &amp; Blueprint di Inspektor
                         </button>
+                      ) : (
+                        onPreviewPose && (
+                          <button
+                            type="button"
+                            onClick={() => onPreviewPose({ id: ex.id, name: ex.name })}
+                            className="w-full py-2.5 px-4 bg-[#C4F500] border border-[#141413] text-[#141413] text-xs font-bold inline-flex items-center justify-center gap-2 hover:bg-[#b8e600] transition-colors cursor-pointer no-print"
+                          >
+                            <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
+                            Perbesar Video / Ilustrasi Gerakan
+                          </button>
+                        )
                       )}
                     </div>
                   </div>

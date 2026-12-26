@@ -1,0 +1,63 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check Cloudflare Secrets
+        id: cf_check
+        env:
+          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CF_API_TOKEN" ] || [ -z "$CF_ACCOUNT_ID" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::CLOUDFLARE_API_TOKEN atau CLOUDFLARE_ACCOUNT_ID belum diisi di GitHub Secrets. Auto-deploy dilewati sampai kedua secret ditambahkan."
+            {
+              echo "### Setup Auto-Deploy Cloudflare Pages"
+              echo "Tambahkan 2 secret berikut di **Settings → Secrets and variables → Actions → Repository secrets**:"
+              echo "- \`CLOUDFLARE_API_TOKEN\` (izin: Account → Cloudflare Pages → Edit)"
+              echo "- \`CLOUDFLARE_ACCOUNT_ID\` (ID akun Cloudflare Anda)"
+              echo ""
+              echo "Opsional di tab **Variables**: \`CLOUDFLARE_PROJECT_NAME\` (default: \`calis-rings\`)."
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install dependencies & build web bundle
+        if: steps.cf_check.outputs.configured == 'true'
+        run: |
+          npm install --legacy-peer-deps
+          npm run build
+
+      - name: Deploy dist/ to Cloudflare Pages
+        if: steps.cf_check.outputs.configured == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PROJECT_NAME || 'calis-rings' }} --branch=${{ github.ref_name }}

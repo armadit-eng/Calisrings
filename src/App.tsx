@@ -597,9 +597,24 @@ export default function App() {
                             </div>
                           </div>
 
-                          <p className="text-sm text-[#141413] leading-relaxed mb-3">
+                          <p className="text-sm font-medium text-[#141413] leading-relaxed mb-2.5">
                             {item.cues}
                           </p>
+                          {item.steps && item.steps.length > 0 && (
+                            <ol className="space-y-1.5 text-sm text-[#141413] bg-[#F6F6F3] border border-[#E2E2DC] p-3 mb-3">
+                              {item.steps.map((step, sIdx) => (
+                                <li
+                                  key={sIdx}
+                                  className="flex items-start gap-2 leading-snug"
+                                >
+                                  <span className="font-mono text-[11px] font-bold text-[#0F766E] shrink-0 mt-0.5 tabular-nums">
+                                    0{sIdx + 1}
+                                  </span>
+                                  <span>{step}</span>
+                                </li>
+                              ))}
+                            </ol>
+                          )}
                           <p className="text-xs text-[#575753] leading-relaxed">
                             <span className="font-mono font-bold text-[#141413]">Regresi: </span>
                             {item.regression}
@@ -692,9 +707,24 @@ export default function App() {
                             </div>
                           </div>
 
-                          <p className="text-sm text-[#141413] leading-relaxed mb-3">
+                          <p className="text-sm font-medium text-[#141413] leading-relaxed mb-2.5">
                             {item.cues}
                           </p>
+                          {item.steps && item.steps.length > 0 && (
+                            <ol className="space-y-1.5 text-sm text-[#141413] bg-[#F6F6F3] border border-[#E2E2DC] p-3 mb-3">
+                              {item.steps.map((step, sIdx) => (
+                                <li
+                                  key={sIdx}
+                                  className="flex items-start gap-2 leading-snug"
+                                >
+                                  <span className="font-mono text-[11px] font-bold text-[#0F766E] shrink-0 mt-0.5 tabular-nums">
+                                    0{sIdx + 1}
+                                  </span>
+                                  <span>{step}</span>
+                                </li>
+                              ))}
+                            </ol>
+                          )}
 
                           <div className="space-y-1.5 text-xs leading-relaxed">
                             <p className="text-[#B91C1C]">
@@ -836,6 +866,7 @@ export default function App() {
           completedGoals={completedGoals}
           onToggleGoal={handleToggleGoal}
           onOpenDiagram={handleOpenDiagram}
+          onPreviewPose={setPreviewPose}
         />
 
         {/* Interactive Technique & Biomechanics Inspector */}
@@ -879,46 +910,68 @@ export default function App() {
       </footer>
       <OfflineIndicator />
 
-      {previewPose && (
-        <div
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 no-print"
-          onClick={() => setPreviewPose(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Ilustrasi ${previewPose.name}`}
-        >
+      {previewPose && (() => {
+        const matchedGuide =
+          MOBILITY_ROM_PROTOCOL.find((m) => m.id === previewPose.id) ||
+          CORE_COMPRESSION_PROTOCOL.find((c) => c.id === previewPose.id);
+        return (
           <div
-            className="bg-white border border-[#141413] max-w-md w-full overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 no-print"
+            onClick={() => setPreviewPose(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Ilustrasi ${previewPose.name}`}
           >
-            <div className="flex items-center justify-between gap-4 px-4 py-3 border-b border-[#E2E2DC] bg-[#F6F6F3]">
-              <div className="min-w-0">
-                <div className="font-mono text-[10px] text-[#575753]">
-                  REFERENSI ANATOMI · CALIS RINGS
+            <div
+              className="bg-white border border-[#141413] max-w-md w-full max-h-[90vh] overflow-y-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-4 py-3 border-b border-[#E2E2DC] bg-[#F6F6F3]">
+                <div className="min-w-0">
+                  <div className="font-mono text-[10px] text-[#575753]">
+                    REFERENSI ANATOMI &amp; GERAKAN · CALIS RINGS
+                  </div>
+                  <div className="font-display text-sm font-extrabold text-[#141413] truncate">
+                    {previewPose.name}
+                  </div>
                 </div>
-                <div className="font-display text-sm font-extrabold text-[#141413] truncate">
-                  {previewPose.name}
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setPreviewPose(null)}
+                  className="min-h-[40px] min-w-[40px] flex items-center justify-center text-[#575753] hover:text-[#141413] cursor-pointer shrink-0"
+                  aria-label="Tutup pratinjau ilustrasi"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setPreviewPose(null)}
-                className="min-h-[40px] min-w-[40px] flex items-center justify-center text-[#575753] hover:text-[#141413] cursor-pointer shrink-0"
-                aria-label="Tutup pratinjau ilustrasi"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <div className="aspect-square w-full bg-[#E3E3E1]">
-              <ExercisePoseThumbnail
-                exerciseId={previewPose.id}
-                exerciseName={previewPose.name}
-                variant="full"
-              />
+              <div className="aspect-square w-full bg-[#E3E3E1]">
+                <ExercisePoseThumbnail
+                  exerciseId={previewPose.id}
+                  exerciseName={previewPose.name}
+                  variant="full"
+                />
+              </div>
+              {matchedGuide && matchedGuide.steps && matchedGuide.steps.length > 0 && (
+                <div className="p-4 border-t border-[#E2E2DC] bg-white">
+                  <div className="font-mono text-[10px] font-bold text-[#0F766E] mb-2">
+                    LANGKAH SINGKAT
+                  </div>
+                  <ol className="space-y-1.5 text-xs text-[#141413]">
+                    {matchedGuide.steps.map((step, sIdx) => (
+                      <li key={sIdx} className="flex items-start gap-2 leading-snug">
+                        <span className="font-mono text-[10px] font-bold text-[#575753] shrink-0 mt-0.5 tabular-nums">
+                          0{sIdx + 1}
+                        </span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 }

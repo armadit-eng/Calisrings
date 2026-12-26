@@ -216,6 +216,7 @@ export interface MobilityStretchItem {
   duration: string;
   frequency: string;
   cues: string;
+  steps?: string[];
   regression: string;
 }
 
@@ -228,6 +229,7 @@ export interface CoreCompressionItem {
   repsOrHold: string;
   rest: string;
   cues: string;
+  steps?: string[];
   commonMistake: string;
   progression: string;
 }
@@ -241,8 +243,14 @@ export const MOBILITY_ROM_PROTOCOL: MobilityStretchItem[] = [
     sets: '3',
     duration: '30–45 dtk + 5 dtk kontraksi',
     frequency: '3–4× / minggu (Rest Day / Post-Sesi)',
-    cues: 'Duduk atau berdiri dengan lutut lurus penuh, lipat tubuh dari sendi panggul (bukan membungkukkan punggung atas). Tekan tumit ke lantai selama 5 detik (kontraksi), lalu hembuskan napas dan lipat lebih dalam.',
-    regression: 'Gunakan yoga block atau gulungan handuk di bawah pinggul saat duduk agar panggul mudah condong ke depan.'
+    cues: 'Duduk dengan kedua kaki lurus rapat dan tumit tetap menempel di lantai (bukan diangkat).',
+    steps: [
+      'Duduk tegak, luruskan kedua kaki rapat, pastikan tumit tetap menempel di lantai.',
+      'Lipat badan ke depan dari pinggul (dada mendekati paha, bukan cuma menunduk) lalu pegang tulang kering/pergelangan kaki.',
+      'Kontraksi 5 detik: tekan kedua tumit kuat lurus ke bawah ke lantai seolah ingin menancapkannya ke matras (kaki tidak bergerak).',
+      'Lepas tekanan, buang napas pelan, lalu tarik dada sedikit lebih dekat ke paha dan tahan 30–45 detik.'
+    ],
+    regression: 'Ganjal bokong dengan lipatan handuk atau yoga block agar panggul lebih mudah condong ke depan.'
   },
   {
     id: 'mob-pancake',
@@ -252,19 +260,29 @@ export const MOBILITY_ROM_PROTOCOL: MobilityStretchItem[] = [
     sets: '3',
     duration: '45 detik / set',
     frequency: '3× / minggu',
-    cues: 'Buka kedua kaki selebar mungkin, arahkan jari kaki ke atas (bukan jatuh ke depan). Jaga punggung tetap rata saat mendorong dada ke arah lantai.',
+    cues: 'Buka kedua kaki selebar mungkin di lantai dengan jari kaki mengarah ke atas.',
+    steps: [
+      'Duduk kaki terbuka lebar (huruf V), lutut lurus dan jari kaki mengarah ke langit-langit.',
+      'Letakkan kedua tangan di lantai di depan badan dengan punggung tetap rata.',
+      'Geser tangan maju perlahan sambil mendorong dada ke arah lantai sampai paha dalam tertarik nyaman.'
+    ],
     regression: 'Duduk di atas alas setinggi 5–10 cm dan tekuk lutut sedikit sambil perlahan menggeser tangan ke depan.'
   },
   {
     id: 'mob-butchers-block',
-    name: 'Butcher’s Block Thoracic & Lat Opener',
-    targetArea: 'Tulang Belakang Atas (Thoracic) & Lat',
+    name: 'Butcher’s Block (Peregangan Punggung Atas & Ketiak)',
+    targetArea: 'Punggung Atas (Thoracic), Ketiak & Lat',
     skillTransfer: 'Ring Handstand, Overhead Pull, German Hang Prep',
     sets: '3',
     duration: '40 detik / set',
     frequency: '3–4× / minggu',
-    cues: 'Letakkan kedua siku di atas bangku/kotak sambil memegang tongkat atau handuk, berlutut mundur lalu dorong dada turun ke lantai tanpa melengkungkan pinggang bawah berlebihan.',
-    regression: 'Kurangi jarak berlutut atau lakukan di dinding (wall thoracic extension) dengan kedua telapak tangan menempel.'
+    cues: 'Cukup pakai kursi, sofa, atau pinggir ranjang + gagang sapu/handuk untuk membuka bahu kaku dan punggung atas.',
+    steps: [
+      'Berlutut di depan kursi/kotak, taruh kedua siku di tepi atasnya sambil memegang tongkat/handuk di depan wajah.',
+      'Dorong pinggul sedikit ke belakang, lalu turunkan dada dan kepala rendah di antara kedua lengan (siku tetap menempel di kursi).',
+      'Lipat siku membawa tongkat ke belakang kepala/tengkuk sampai ketiak dan punggung atas terasa tertarik nyaman (jaga perut sedikit kencang agar pinggang tidak melengkung).'
+    ],
+    regression: 'Tanpa tongkat juga bisa (cukup rapatkan kedua telapak tangan seperti berdoa di belakang kepala) atau lakukan sambil berdiri menempel dinding.'
   },
   {
     id: 'mob-shoulder-ext',
@@ -274,7 +292,12 @@ export const MOBILITY_ROM_PROTOCOL: MobilityStretchItem[] = [
     sets: '3',
     duration: '30–40 detik / set',
     frequency: '3× / minggu',
-    cues: 'Duduk kaki lurus, letakkan kedua telapak tangan jauh di belakang pinggul dengan jari mengarah ke belakang. Geser pinggul maju perlahan hingga terasa tarikan nyaman di bahu depan.',
+    cues: 'Membuka bahu depan dan bisep dalam posisi duduk di lantai dengan tangan di belakang pinggul.',
+    steps: [
+      'Duduk di lantai dengan kedua kaki lurus ke depan.',
+      'Letakkan kedua telapak tangan di lantai agak jauh di belakang pinggul, jari menghadap ke belakang.',
+      'Busungkan dada ke depan/atas atau geser pinggul sedikit maju sampai bahu depan terasa tertarik nyaman.'
+    ],
     regression: 'Arahkan jari tangan ke samping (bukan lurus ke belakang) dan tekuk lutut untuk mengurangi beban tarikan.'
   },
   {
@@ -285,7 +308,12 @@ export const MOBILITY_ROM_PROTOCOL: MobilityStretchItem[] = [
     sets: '2–3',
     duration: '10–12 reps pelan',
     frequency: 'Setiap sebelum latihan / Rest Day',
-    cues: 'Pegang resistance band atau tongkat kayu cukup lebar dengan siku terkunci lurus. Ayunkan perlahan melewati kepala ke belakang pinggul tanpa mengangkat bahu ke telinga.',
+    cues: 'Ayunan lambat tongkat atau resistance band melewati kepala dengan siku lurus.',
+    steps: [
+      'Berdiri tegak, pegang tongkat/band selebar mungkin di depan paha dengan siku terkunci lurus.',
+      'Ayunkan perlahan melewati atas kepala hingga ke belakang punggung/pinggul tanpa mengangkat bahu ke telinga.',
+      'Kembalikan pelan ke depan paha mengikuti lintasan yang sama.'
+    ],
     regression: 'Lebarkan jarak pegangan tangan pada band/tongkat hingga seluruh lintasan 360° terasa mulus tanpa nyeri jepit.'
   },
   {
@@ -296,7 +324,12 @@ export const MOBILITY_ROM_PROTOCOL: MobilityStretchItem[] = [
     sets: '2–3',
     duration: '30 detik / posisi',
     frequency: '4× / minggu',
-    cues: 'Di posisi berlutut lantai, condongkan bahu melewati telapak tangan (jari mengarah ke depan, samping, lalu ke lutut). Lanjutkan dengan punggung tangan menempel ringan di matras untuk meregangkan ekstensor.',
+    cues: 'Peregangan lembut pergelangan tangan di posisi merangkak di lantai.',
+    steps: [
+      'Posisi merangkak (tangan di bawah bahu, lutut di lantai).',
+      'Condongkan bahu maju melewati telapak tangan dengan arah jari bergantian: ke depan, samping, lalu menghadap lutut.',
+      'Akhiri dengan menempelkan punggung tangan ringan di matras untuk melemaskan sisi luar lengan bawah.'
+    ],
     regression: 'Kurangi sudut condong tubuh ke depan atau letakkan lutut lebih dekat ke telapak tangan untuk mengatur intensitas.'
   }
 ];
@@ -310,7 +343,12 @@ export const CORE_COMPRESSION_PROTOCOL: CoreCompressionItem[] = [
     sets: '3–4',
     repsOrHold: '10–15 reps + 5 dtk hold puncak',
     rest: '60 detik',
-    cues: 'Duduk kaki lurus rapat di lantai, letakkan ujung jari tangan di samping paha/lutut. Kencangkan paha depan (quads) lalu angkat kedua tumit serentak setinggi mungkin tanpa memiringkan badan ke belakang.',
+    cues: 'Berbeda dengan Pike Fold (peregangan), latihan ini mengangkat kedua kaki lurus dari lantai.',
+    steps: [
+      'Duduk tegak kaki lurus rapat, letakkan telapak/ujung jari di lantai samping paha atau lutut.',
+      'Kencangkan paha depan (quads), lalu angkat kedua tumit serentak setinggi mungkin tanpa merebahkan badan ke belakang.',
+      'Turunkan pelan ke lantai tanpa mengayun; di repetisi terakhir tahan 5 detik di atas.'
+    ],
     commonMistake: 'Menekuk lutut atau merebahkan punggung jauh ke belakang agar kaki terlihat terangkat.',
     progression: 'Geser posisi tangan lebih maju mendekati pergelangan kaki untuk memperberat tuas kompresi.'
   },
@@ -322,7 +360,12 @@ export const CORE_COMPRESSION_PROTOCOL: CoreCompressionItem[] = [
     sets: '3–4',
     repsOrHold: '10–12 reps + 5 dtk hold puncak',
     rest: '60 detik',
-    cues: 'Duduk dalam posisi kaki straddle lebar, letakkan kedua tangan di lantai di depan selangkangan. Condongkan dada sedikit ke depan, lalu angkat kedua kaki lurus bersamaan menggunakan otot perut bawah dan hip flexor.',
+    cues: 'Duduk kaki terbuka lebar (straddle), lalu angkat kedua kaki melayang dari lantai.',
+    steps: [
+      'Duduk dengan kaki terbuka lebar, kedua telapak tangan menekan lantai di depan di antara paha.',
+      'Condongkan dada sedikit ke depan, kencangkan paha depan dan perut bawah.',
+      'Angkat kedua tumit bersamaan setinggi mungkin dari lantai dengan lutut tetap lurus.'
+    ],
     commonMistake: 'Lutut tertekuk saat terangkat atau kaki mengayun dari momentum punggung.',
     progression: 'Tahan 10 detik di ketinggian maksimal atau majukan telapak tangan 5–10 cm lebih ke depan.'
   },
@@ -334,7 +377,12 @@ export const CORE_COMPRESSION_PROTOCOL: CoreCompressionItem[] = [
     sets: '3',
     repsOrHold: '8–10 reps / kaki',
     rest: '45 detik',
-    cues: 'Duduk tegak dengan kedua kaki lurus, tangan di samping lutut. Angkat satu kaki lurus setinggi mungkin dengan jari kaki runcing, tahan 2 detik di puncak, lalu turunkan terkontrol sebelum ganti sisi.',
+    cues: 'Versi bertahap: angkat satu kaki lurus bergantian sementara kaki satunya tetap menempel lantai.',
+    steps: [
+      'Duduk tegak kaki lurus rapat, tangan menumpu di lantai samping paha/lutut.',
+      'Angkat satu kaki lurus setinggi mungkin (jari kaki runcing), tahan 2 detik di puncak.',
+      'Turunkan terkontrol ke lantai lalu ganti sisi kaki berikutnya.'
+    ],
     commonMistake: 'Menahan napas sambil kram di paha atas karena badan terlalu membungkuk.',
     progression: 'Gabungkan menjadi pengangkatan dua kaki bersamaan (Seated Pike Compression Lifts).'
   },
@@ -346,7 +394,12 @@ export const CORE_COMPRESSION_PROTOCOL: CoreCompressionItem[] = [
     sets: '3',
     repsOrHold: '8–12 reps pelan',
     rest: '60 detik',
-    cues: 'Duduk dengan lutut ditekuk rapat ke dada (tumit mengambang dari lantai) dan tangan di samping paha. Luruskan kedua kaki ke depan setinggi mungkin tanpa menjatuhkan tumit, lalu tarik kembali ke dada.',
+    cues: 'Latihan transisi dari lutut tertekuk ke kaki lurus tanpa menyentuhkan tumit ke lantai.',
+    steps: [
+      'Duduk dengan lutut ditekuk rapat ke dada (tumit mengambang dari lantai) dan tangan di samping paha.',
+      'Luruskan kedua kaki ke depan setinggi mungkin tanpa menjatuhkan tumit.',
+      'Tarik kembali lutut rapat ke dada secara pelan dan terkontrol.'
+    ],
     commonMistake: 'Menjatuhkan tumit terlalu rendah saat meluruskan kaki sehingga kompresi perut terlepas.',
     progression: 'Tahan posisi kaki lurus 3 detik di setiap repetisi sebelum kembali ke posisi tuck.'
   },
@@ -358,7 +411,12 @@ export const CORE_COMPRESSION_PROTOCOL: CoreCompressionItem[] = [
     sets: '3',
     repsOrHold: '15–25 ayunan rapi',
     rest: '60 detik',
-    cues: 'Berbaring telentang, tempelkan punggung bawah 100% rapat ke lantai (posterior pelvic tilt). Angkat bahu dan kaki lurus sedikit dari lantai lalu ayun tubuh seperti perahu tanpa memutus kelengkungan hollow.',
+    cues: 'Mengayun tubuh seperti perahu dengan punggung bawah selalu menempel rapat ke lantai.',
+    steps: [
+      'Berbaring telentang, tempelkan punggung bawah 100% rapat ke lantai (tarik pusar ke dalam).',
+      'Angkat bahu dan kaki lurus beberapa cm dari lantai membentuk lengkungan pisang (hollow).',
+      'Ayun tubuh maju-mundur kecil seperti perahu tanpa memutus bentuk hollow.'
+    ],
     commonMistake: 'Punggung bawah terangkat dari lantai membentuk celah sehingga beban pindah ke pinggang.',
     progression: 'Luruskan kedua lengan sejajar telinga di atas kepala untuk memperpanjang tuas beban.'
   },
@@ -370,7 +428,12 @@ export const CORE_COMPRESSION_PROTOCOL: CoreCompressionItem[] = [
     sets: '3',
     repsOrHold: '8–12 reps (turun 3 dtk)',
     rest: '75 detik',
-    cues: 'Mulai dari posisi hollow body di lantai, lipat tubuh bagian atas dan kaki lurus secara bersamaan hingga ujung jari menyentuh tulang kering/pergelangan kaki, lalu turunkan perlahan 3 detik.',
+    cues: 'Melipat tubuh bagian atas dan kaki lurus serentak dari lantai membentuk huruf V.',
+    steps: [
+      'Mulai dari posisi hollow body di lantai dengan lengan lurus di atas kepala.',
+      'Lipat tubuh atas dan kaki lurus bersamaan ke atas hingga ujung jari menyentuh tulang kering/pergelangan kaki.',
+      'Turunkan kembali secara terkontrol selama 3 detik tanpa membanting punggung.'
+    ],
     commonMistake: 'Menghentakkan leher ke depan atau menekuk lutut saat naik.',
     progression: 'Lakukan V-Up tanpa menyentuhkan tumit dan belikat ke lantai di antara repetisi.'
   }
