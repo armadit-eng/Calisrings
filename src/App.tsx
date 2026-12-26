@@ -16,6 +16,14 @@ import { TechniqueInspector } from './components/TechniqueInspector';
 import { ProgressionAndFaq } from './components/ProgressionAndFaq';
 import { PWAInstallButton, OfflineIndicator } from './components/PWAInstallButton';
 import { ExercisePoseThumbnail } from './components/ExercisePoseThumbnail';
+import { ActiveSessionModal } from './components/ActiveSessionModal';
+import { EXERCISE_STEPS } from './data/exerciseSteps';
+import {
+  formatShortDateId,
+  loadWorkoutLogs,
+  saveWorkoutLogs,
+  WorkoutLogsMap,
+} from './utils/workoutStorage';
 import { exportCalisRingsPdf } from './utils/exportPdf';
 
 const STORAGE_PHASE_KEY = 'calis_rings_phase_v1';
@@ -74,6 +82,14 @@ export default function App() {
   const [protocolTab, setProtocolTab] = useState<
     'warmup' | 'mobility' | 'compression' | 'strap' | 'cooldown'
   >('warmup');
+  const [workoutLogs, setWorkoutLogs] = useState<WorkoutLogsMap>(() =>
+    loadWorkoutLogs()
+  );
+  const [activeSessionState, setActiveSessionState] = useState<{
+    phaseId: DifficultyLevelId;
+    dayCode: 'A' | 'B' | 'C' | 'D';
+    initialIndex: number;
+  } | null>(null);
   const [previewPose, setPreviewPose] = useState<{ id: string; name: string } | null>(
     null
   );
@@ -115,12 +131,66 @@ export default function App() {
     }
   }, [completedGoals]);
 
+  useEffect(() => {
+    saveWorkoutLogs(workoutLogs);
+  }, [workoutLogs]);
+
   const handleToggleExercise = (id: string) => {
     setCompletedExercises((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   const handleToggleGoal = (id: string) => {
     setCompletedGoals((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const handleAddLog = (
+    exerciseId: string,
+    payload: { sets: string; result: string; note?: string }
+  ) => {
+    const newEntry = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      date: formatShortDateId(),
+      sets: payload.sets,
+      result: payload.result,
+      note: payload.note,
+    };
+    setWorkoutLogs((prev) => ({
+      ...prev,
+      [exerciseId]: [newEntry, ...(prev[exerciseId] ?? [])].slice(0, 20),
+    }));
+  };
+
+  const handleDeleteLog = (exerciseId: string, entryId: string) => {
+    setWorkoutLogs((prev) => ({
+      ...prev,
+      [exerciseId]: (prev[exerciseId] ?? []).filter((e) => e.id !== entryId),
+    }));
+  };
+
+  const handleResetPhaseExercises = (phaseId: DifficultyLevelId) => {
+    const targetPhase = PHASES.find((p) => p.id === phaseId);
+    if (!targetPhase) return;
+    const idsToClear = new Set(
+      targetPhase.sessions.flatMap((s) => s.exercises.map((ex) => ex.id))
+    );
+    setCompletedExercises((prev) => {
+      const next = { ...prev };
+      idsToClear.forEach((id) => {
+        delete next[id];
+      });
+      return next;
+    });
+  };
+
+  const handleStartActiveSession = (
+    dayCode: 'A' | 'B' | 'C' | 'D',
+    initialIndex = 0
+  ) => {
+    setActiveSessionState({
+      phaseId: selectedPhase,
+      dayCode,
+      initialIndex,
+    });
   };
 
   const handleJumpToPhase = (phaseId: DifficultyLevelId) => {
@@ -867,6 +937,11 @@ export default function App() {
           onToggleGoal={handleToggleGoal}
           onOpenDiagram={handleOpenDiagram}
           onPreviewPose={setPreviewPose}
+          workoutLogs={workoutLogs}
+          onAddLog={handleAddLog}
+          onDeleteLog={handleDeleteLog}
+          onResetPhaseExercises={handleResetPhaseExercises}
+          onStartActiveSession={handleStartActiveSession}
         />
 
         {/* Interactive Technique & Biomechanics Inspector */}
@@ -910,10 +985,33 @@ export default function App() {
       </footer>
       <OfflineIndicator />
 
+      {activeSessionState && (() => {
+        const targetPhase =
+          PHASES.find((p) => p.id === activeSessionState.phaseId) ?? PHASES[0];
+        const targetSession =
+          targetPhase.sessions.find(
+            (s) => s.dayCode === activeSessionState.dayCode
+          ) ?? targetPhase.sessions[0];
+        return (
+          <ActiveSessionModal
+            phase={targetPhase}
+            session={targetSession}
+            initialIndex={activeSessionState.initialIndex}
+            completedExercises={completedExercises}
+            onToggleExercise={handleToggleExercise}
+            workoutLogs={workoutLogs}
+            onAddLog={handleAddLog}
+            onDeleteLog={handleDeleteLog}
+            onClose={() => setActiveSessionState(null)}
+          />
+        );
+      })()}
+
       {previewPose && (() => {
         const matchedGuide =
           MOBILITY_ROM_PROTOCOL.find((m) => m.id === previewPose.id) ||
           CORE_COMPRESSION_PROTOCOL.find((c) => c.id === previewPose.id);
+        const modalSteps = matchedGuide?.steps ?? EXERCISE_STEPS[previewPose.id];
         return (
           <div
             className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 no-print"
@@ -951,13 +1049,13 @@ export default function App() {
                   variant="full"
                 />
               </div>
-              {matchedGuide && matchedGuide.steps && matchedGuide.steps.length > 0 && (
+              {modalSteps && modalSteps.length > 0 && (
                 <div className="p-4 border-t border-[#E2E2DC] bg-white">
                   <div className="font-mono text-[10px] font-bold text-[#0F766E] mb-2">
                     LANGKAH SINGKAT
                   </div>
                   <ol className="space-y-1.5 text-xs text-[#141413]">
-                    {matchedGuide.steps.map((step, sIdx) => (
+                    {modalSteps.map((step, sIdx) => (
                       <li key={sIdx} className="flex items-start gap-2 leading-snug">
                         <span className="font-mono text-[10px] font-bold text-[#575753] shrink-0 mt-0.5 tabular-nums">
                           0{sIdx + 1}

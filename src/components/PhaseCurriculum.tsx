@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   CheckSquare,
   Square,
@@ -10,6 +10,10 @@ import {
   ArrowUpRight,
   Crosshair,
   Maximize2,
+  Play,
+  RotateCcw,
+  Search,
+  X,
 } from 'lucide-react';
 import {
   DifficultyLevelId,
@@ -17,7 +21,10 @@ import {
   PHASES,
   RingExercise,
 } from '../data/ringsCurriculum';
+import { EXERCISE_STEPS } from '../data/exerciseSteps';
+import { WorkoutLogEntry } from '../utils/workoutStorage';
 import { ExercisePoseThumbnail } from './ExercisePoseThumbnail';
+import { ExerciseLogPanel } from './ExerciseLogPanel';
 
 interface PhaseCurriculumProps {
   selectedPhase: DifficultyLevelId;
@@ -28,6 +35,14 @@ interface PhaseCurriculumProps {
   onToggleGoal: (id: string) => void;
   onOpenDiagram: (id: DiagramId) => void;
   onPreviewPose?: (pose: { id: string; name: string }) => void;
+  workoutLogs: Record<string, WorkoutLogEntry[]>;
+  onAddLog: (
+    exerciseId: string,
+    payload: { sets: string; result: string; note?: string }
+  ) => void;
+  onDeleteLog: (exerciseId: string, entryId: string) => void;
+  onResetPhaseExercises: (phaseId: DifficultyLevelId) => void;
+  onStartActiveSession: (dayCode: 'A' | 'B' | 'C' | 'D', initialIndex?: number) => void;
 }
 
 export const PhaseCurriculum: React.FC<PhaseCurriculumProps> = ({
@@ -39,10 +54,20 @@ export const PhaseCurriculum: React.FC<PhaseCurriculumProps> = ({
   onToggleGoal,
   onOpenDiagram,
   onPreviewPose,
+  workoutLogs,
+  onAddLog,
+  onDeleteLog,
+  onResetPhaseExercises,
+  onStartActiveSession,
 }) => {
   const [selectedDay, setSelectedDay] = useState<'A' | 'B' | 'C' | 'D'>('A');
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [showSchedule, setShowSchedule] = useState<boolean>(false);
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [activeFilter, setActiveFilter] = useState<
+    'all' | 'Skill' | 'Strength' | 'todo'
+  >('all');
+  const [confirmResetWeek, setConfirmResetWeek] = useState<boolean>(false);
 
   const phase = PHASES.find((p) => p.id === selectedPhase) ?? PHASES[0];
   const session =
@@ -56,6 +81,52 @@ export const PhaseCurriculum: React.FC<PhaseCurriculumProps> = ({
   const sessionDoneExercises = session.exercises.filter(
     (ex) => completedExercises[ex.id]
   ).length;
+  const phaseDoneExercises = phase.sessions.reduce(
+    (acc, s) =>
+      acc + s.exercises.filter((ex) => completedExercises[ex.id]).length,
+    0
+  );
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const isCrossSessionFiltering =
+    normalizedQuery.length > 0 || activeFilter !== 'all';
+
+  const displayedExercises = useMemo(() => {
+    const source = isCrossSessionFiltering
+      ? phase.sessions.flatMap((s) =>
+          s.exercises.map((ex, idxInDay) => ({
+            ex,
+            dayCode: s.dayCode,
+            idxInDay,
+          }))
+        )
+      : session.exercises.map((ex, idxInDay) => ({
+          ex,
+          dayCode: session.dayCode,
+          idxInDay,
+        }));
+
+    return source.filter(({ ex }) => {
+      if (activeFilter === 'Skill' && ex.category !== 'Skill') return false;
+      if (activeFilter === 'Strength' && ex.category !== 'Strength') return false;
+      if (activeFilter === 'todo' && completedExercises[ex.id]) return false;
+      if (!normalizedQuery) return true;
+      return (
+        ex.name.toLowerCase().includes(normalizedQuery) ||
+        ex.summary.toLowerCase().includes(normalizedQuery) ||
+        ex.category.toLowerCase().includes(normalizedQuery) ||
+        ex.strapHeight.toLowerCase().includes(normalizedQuery)
+      );
+    });
+  }, [
+    activeFilter,
+    completedExercises,
+    isCrossSessionFiltering,
+    normalizedQuery,
+    phase.sessions,
+    session.dayCode,
+    session.exercises,
+  ]);
 
   return (
     <section id="kurikulum" className="py-16 border-b border-[#E2E2DC]">
@@ -241,16 +312,115 @@ export const PhaseCurriculum: React.FC<PhaseCurriculumProps> = ({
           )}
         </div>
 
+        {/* Search, Filter & Weekly Reset Bar */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4 no-print">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1">
+            <div className="relative flex-1 max-w-md">
+              <Search
+                className="w-4 h-4 text-[#787872] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={`Cari gerakan di Fase ${phase.number}...`}
+                aria-label="Cari gerakan"
+                className="w-full pl-9 pr-9 py-2 bg-white border border-[#E2E2DC] focus:border-[#141413] focus:outline-none text-xs text-[#141413]"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#787872] hover:text-[#141413] cursor-pointer"
+                  aria-label="Hapus pencarian"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            <div className="flex items-center gap-1 overflow-x-auto">
+              {(
+                [
+                  { id: 'all', label: 'Semua' },
+                  { id: 'Skill', label: 'Skill' },
+                  { id: 'Strength', label: 'Strength' },
+                  { id: 'todo', label: 'Belum Selesai' },
+                ] as const
+              ).map((chip) => {
+                const active = activeFilter === chip.id;
+                return (
+                  <button
+                    key={chip.id}
+                    type="button"
+                    onClick={() => setActiveFilter(chip.id)}
+                    className={`px-3 py-2 text-[11px] font-mono font-bold border whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                      active
+                        ? 'bg-[#141413] text-[#C4F500] border-[#141413]'
+                        : 'bg-white text-[#575753] border-[#E2E2DC] hover:border-[#141413]'
+                    }`}
+                  >
+                    {chip.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            {confirmResetWeek ? (
+              <div className="inline-flex items-center gap-1.5 bg-[#FEF2F2] border border-[#FECACA] px-2.5 py-1.5 text-[11px]">
+                <span className="font-mono text-[#B91C1C] font-bold">
+                  Reset centang Fase {phase.number}?
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onResetPhaseExercises(phase.id);
+                    setConfirmResetWeek(false);
+                  }}
+                  className="px-2 py-0.5 bg-[#B91C1C] text-white font-mono font-bold cursor-pointer"
+                >
+                  Ya
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmResetWeek(false)}
+                  className="px-2 py-0.5 bg-white border border-[#E2E2DC] text-[#141413] font-mono cursor-pointer"
+                >
+                  Batal
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                disabled={phaseDoneExercises === 0}
+                onClick={() => setConfirmResetWeek(true)}
+                className="px-3 py-2 bg-white border border-[#E2E2DC] hover:border-[#141413] text-[11px] font-mono font-bold text-[#575753] hover:text-[#141413] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                title="Kosongkan centang latihan minggu ini tanpa menghapus target fase atau riwayat log"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                Reset Minggu ({phaseDoneExercises})
+              </button>
+            )}
+          </div>
+        </div>
+
         {/* Session Selector Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 no-print">
           <div className="flex items-center gap-1 bg-white border border-[#E2E2DC] p-1 overflow-x-auto">
             {phase.sessions.map((s) => {
-              const active = s.dayCode === session.dayCode;
+              const active = !isCrossSessionFiltering && s.dayCode === session.dayCode;
               return (
                 <button
                   key={s.dayCode}
                   type="button"
-                  onClick={() => setSelectedDay(s.dayCode)}
+                  onClick={() => {
+                    setSearchQuery('');
+                    setActiveFilter('all');
+                    setSelectedDay(s.dayCode);
+                  }}
                   className={`px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? 'bg-[#141413] text-[#C4F500]'
@@ -264,34 +434,70 @@ export const PhaseCurriculum: React.FC<PhaseCurriculumProps> = ({
           </div>
 
           <div className="font-mono text-xs text-[#575753] tabular-nums">
-            Sesi {session.dayCode} · {session.duration} · {sessionDoneExercises}/
-            {session.exercises.length} gerakan selesai
+            {isCrossSessionFiltering
+              ? `${displayedExercises.length} gerakan cocok di Fase ${phase.number}`
+              : `Sesi ${session.dayCode} · ${session.duration} · ${sessionDoneExercises}/${session.exercises.length} gerakan selesai`}
           </div>
         </div>
 
         {/* Session Title Header */}
-        <div className="bg-[#141413] text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="bg-[#141413] text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <span className="w-8 h-8 bg-[#C4F500] text-[#141413] font-display font-black text-base flex items-center justify-center shrink-0">
-              {session.dayCode}
+              {isCrossSessionFiltering ? '★' : session.dayCode}
             </span>
             <div>
               <h4 className="font-display text-lg font-bold tracking-tight">
-                {session.title}
+                {isCrossSessionFiltering
+                  ? `Hasil Filter Fase ${phase.number}`
+                  : session.title}
               </h4>
-              <p className="text-xs text-[#D4D4CD]">{session.focus}</p>
+              <p className="text-xs text-[#D4D4CD]">
+                {isCrossSessionFiltering
+                  ? 'Menampilkan gerakan yang cocok dari seluruh Hari A–D pada fase ini.'
+                  : session.focus}
+              </p>
             </div>
           </div>
-          <span className="font-mono text-xs text-[#C4F500] whitespace-nowrap">
-            SKILL DULU SAAT FRESH
-          </span>
+
+          <button
+            type="button"
+            onClick={() => onStartActiveSession(session.dayCode, 0)}
+            className="px-4 py-2.5 bg-[#C4F500] hover:bg-[#b8e600] text-[#141413] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer no-print"
+          >
+            <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+            Mulai Sesi Aktif (Hari {session.dayCode})
+          </button>
         </div>
 
         {/* Exercises List */}
         <div className="bg-white border-x border-b border-[#E2E2DC] divide-y divide-[#E2E2DC]">
-          {session.exercises.map((ex: RingExercise, idx: number) => {
-            const isExpanded = !!expandedIds[ex.id];
-            const isDone = !!completedExercises[ex.id];
+          {displayedExercises.length === 0 ? (
+            <div className="p-10 text-center space-y-2">
+              <p className="font-display text-base font-bold text-[#141413]">
+                Tidak ada gerakan yang cocok
+              </p>
+              <p className="text-xs text-[#575753]">
+                Coba ubah kata kunci pencarian atau pilih filter &ldquo;Semua&rdquo;.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setActiveFilter('all');
+                }}
+                className="mt-2 px-3.5 py-2 bg-[#141413] text-[#C4F500] text-xs font-mono font-bold cursor-pointer"
+              >
+                Reset Pencarian
+              </button>
+            </div>
+          ) : (
+            displayedExercises.map(({ ex, dayCode, idxInDay }) => {
+              const isExpanded = !!expandedIds[ex.id];
+              const isDone = !!completedExercises[ex.id];
+              const entries = workoutLogs[ex.id] ?? [];
+              const latestLog = entries[0];
+              const easySteps = EXERCISE_STEPS[ex.id];
 
             return (
               <div key={ex.id} className="p-4 sm:p-6">
@@ -337,7 +543,15 @@ export const PhaseCurriculum: React.FC<PhaseCurriculumProps> = ({
 
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-[#575753] mb-1">
-                        <span>0{idx + 1}</span>
+                        {isCrossSessionFiltering && (
+                          <>
+                            <span className="font-bold text-[#0F766E]">
+                              Hari {dayCode}
+                            </span>
+                            <span aria-hidden="true">·</span>
+                          </>
+                        )}
+                        <span>0{idxInDay + 1}</span>
                         <span aria-hidden="true">·</span>
                         <span className="font-semibold text-[#141413]">
                           {ex.category}
@@ -358,6 +572,12 @@ export const PhaseCurriculum: React.FC<PhaseCurriculumProps> = ({
                       <p className="text-sm text-[#575753] mt-1 leading-relaxed">
                         {ex.summary}
                       </p>
+                      {latestLog && (
+                        <p className="font-mono text-[11px] text-[#0F766E] mt-1.5">
+                          Log terakhir ({latestLog.date}): {latestLog.sets} set ×{' '}
+                          {latestLog.result}
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -388,29 +608,63 @@ export const PhaseCurriculum: React.FC<PhaseCurriculumProps> = ({
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => toggleExpand(ex.id)}
-                      className="px-3.5 py-2 border border-[#E2E2DC] bg-[#F6F6F3] hover:border-[#141413] text-xs font-semibold text-[#141413] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer no-print"
-                    >
-                      {isExpanded ? 'Tutup Teknik' : 'Panduan Teknik'}
-                      {isExpanded ? (
-                        <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
-                      ) : (
-                        <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
-                      )}
-                    </button>
+                    <div className="flex items-center gap-2 shrink-0 no-print">
+                      <button
+                        type="button"
+                        onClick={() => onStartActiveSession(dayCode, idxInDay)}
+                        className="px-2.5 py-2 border border-[#141413] bg-[#C4F500] hover:bg-[#b8e600] text-xs font-bold text-[#141413] inline-flex items-center gap-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        title={`Mulai timer & fokus di ${ex.name}`}
+                        aria-label={`Fokus latihan ${ex.name}`}
+                      >
+                        <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                        <span className="hidden sm:inline">Fokus</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => toggleExpand(ex.id)}
+                        className="px-3.5 py-2 border border-[#E2E2DC] bg-[#F6F6F3] hover:border-[#141413] text-xs font-semibold text-[#141413] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        {isExpanded ? 'Tutup Teknik' : 'Panduan Teknik'}
+                        {isExpanded ? (
+                          <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                        ) : (
+                          <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </div>
 
-                {/* Expanded Technique & Progression Details */}
+                {/* Expanded Technique, Beginner Steps, Log & Progression Details */}
                 {isExpanded && (
                   <div className="mt-5 pt-5 border-t border-[#F0F0EB] pl-0 sm:pl-8 grid grid-cols-1 md:grid-cols-12 gap-5">
                     <div className="md:col-span-7 space-y-3">
+                      {easySteps && easySteps.length > 0 && (
+                        <div className="bg-[#F6F6F3] border border-[#E2E2DC] p-3.5 mb-3">
+                          <div className="font-mono text-[11px] font-bold text-[#0F766E] mb-2">
+                            LANGKAH MUDAH (PEMULA)
+                          </div>
+                          <ol className="space-y-1.5 text-sm text-[#141413]">
+                            {easySteps.map((step, sIdx) => (
+                              <li
+                                key={sIdx}
+                                className="flex items-start gap-2 leading-snug"
+                              >
+                                <span className="font-mono text-[11px] font-bold text-[#0F766E] shrink-0 mt-0.5 tabular-nums">
+                                  0{sIdx + 1}
+                                </span>
+                                <span>{step}</span>
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+                      )}
+
                       <div className="flex items-center gap-2 text-[#0F766E]">
                         <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                         <span className="font-mono text-xs font-bold">
-                          LANGKAH TEKNIK BENAR
+                          DETAIL TEKNIK BENAR
                         </span>
                       </div>
                       <ul className="space-y-2 text-sm text-[#141413]">
@@ -436,6 +690,15 @@ export const PhaseCurriculum: React.FC<PhaseCurriculumProps> = ({
                     </div>
 
                     <div className="md:col-span-5 space-y-3">
+                      <ExerciseLogPanel
+                        exerciseId={ex.id}
+                        defaultSets={ex.sets}
+                        defaultTarget={ex.repsOrDuration}
+                        entries={entries}
+                        onAddLog={onAddLog}
+                        onDeleteLog={onDeleteLog}
+                      />
+
                       <div className="bg-[#F6F6F3] border border-[#E2E2DC] p-3.5">
                         <div className="flex items-center gap-1.5 font-mono text-xs font-bold text-[#141413] mb-1">
                           <ArrowDownLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -481,8 +744,9 @@ export const PhaseCurriculum: React.FC<PhaseCurriculumProps> = ({
                   </div>
                 )}
               </div>
-            );
-          })}
+              );
+            })
+          )}
         </div>
       </div>
     </section>

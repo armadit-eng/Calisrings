@@ -3,8 +3,12 @@ import { DiagramId } from './ringsCurriculum';
 export type ExerciseVisualKey =
   | DiagramId
   | 'pushup'
+  | 'ring-pike-pushup'
   | 'scapular-pushup'
   | 'tricep-ext'
+  | 'ring-chest-fly'
+  | 'ring-face-pull'
+  | 'ring-bicep-curl'
   | 'plank-hold'
   | 'knee-raise'
   | 'lsit'
@@ -84,13 +88,30 @@ export const EXTRA_POSE_IMAGES: Record<ExerciseVisualKey, IllustrationMedia> = {
     videoSrc: '/src/assets/videos/pushup.mp4',
     alt: 'Ilustrasi anatomi Ring Push-up dengan garis tubuh lurus hollow',
   },
+  'ring-pike-pushup': {
+    src: '/src/assets/images/pose_ring_pike_pushup_v2_1798282091054.jpg',
+    videoSrc: '/src/assets/videos/ring-pike-pushup.mp4',
+    alt: 'Ilustrasi animasi Ring Pike Push-up membentuk huruf V terbalik dengan pinggul tinggi dan kepala maju melewati garis ring',
+  },
   'scapular-pushup': {
     src: '/src/assets/images/rings_pushup_1796867706362.jpg',
     alt: 'Ilustrasi posisi plank lengan lurus pada Ring Scapular Push-ups dan variasi push-up',
   },
   'tricep-ext': {
-    src: '/src/assets/images/rings_rollout_1796867707860.jpg',
-    alt: 'Ilustrasi posisi condong ekstensi trisep di ring',
+    src: '/src/assets/images/pose_ring_tricep_ext_1798283486249.jpg',
+    alt: 'Ilustrasi anatomi Ring Tricep Extensions condong ke depan dengan siku tertekuk 90° di dekat dahi',
+  },
+  'ring-chest-fly': {
+    src: '/src/assets/images/pose_ring_chest_fly_1798283483886.jpg',
+    alt: 'Ilustrasi anatomi Ring Chest Fly dengan tubuh miring plank dan lengan terentang lebar ke samping',
+  },
+  'ring-face-pull': {
+    src: '/src/assets/images/pose_ring_face_pull_1798283486255.jpg',
+    alt: 'Ilustrasi anatomi Ring Face Pull menarik ring ke samping pelipis dengan siku tinggi melebar',
+  },
+  'ring-bicep-curl': {
+    src: '/src/assets/images/pose_ring_bicep_curl_1798283485978.jpg',
+    alt: 'Ilustrasi anatomi Ring Bicep Curl menarik ring ke arah dahi dengan telapak menghadap wajah',
   },
   'plank-hold': {
     src: '/src/assets/images/rings_rollout_1796867707860.jpg',
@@ -234,8 +255,8 @@ export const EXERCISE_VISUAL_MAP: Record<string, ExerciseVisualKey> = {
   'f1-b4': 'false-grip',
   'f1-c1': 'dead-hang',
   'f1-c2': 'ring-row',
-  'f1-c3': 'ring-row-static',
-  'f1-c4': 'ring-row-static',
+  'f1-c3': 'ring-face-pull',
+  'f1-c4': 'ring-bicep-curl',
   'f1-d1': 'ring-dip',
   'f1-d2': 'pullup',
   'f1-d3': 'rollout',
@@ -244,7 +265,7 @@ export const EXERCISE_VISUAL_MAP: Record<string, ExerciseVisualKey> = {
   'f2-a1': 'support-rto',
   'f2-a2': 'ring-dip',
   'f2-a3': 'pushup',
-  'f2-a4': 'scapular-pushup',
+  'f2-a4': 'ring-pike-pushup',
   'f2-b1': 'lsit',
   'f2-b2': 'split-squat',
   'f2-b3': 'hamstring-curl',
@@ -252,7 +273,7 @@ export const EXERCISE_VISUAL_MAP: Record<string, ExerciseVisualKey> = {
   'f2-c2': 'skin-the-cat',
   'f2-c3': 'pullup',
   'f2-c4': 'ring-row',
-  'f2-d1': 'iron-cross',
+  'f2-d1': 'ring-chest-fly',
   'f2-d2': 'false-grip',
   'f2-d3': 'rollout',
   // Fase 3
